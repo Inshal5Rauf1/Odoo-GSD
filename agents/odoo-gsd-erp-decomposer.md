@@ -1,9 +1,19 @@
 ---
 name: odoo-gsd-erp-decomposer
 description: Analyze a PRD to identify functional domains and propose Odoo module boundaries
+tools: Read, Write, Bash
+color: green
 model_tier: quality
 input: PRD text + existing_modules list
 output: .planning/research/module-boundaries.json
+skills:
+  - odoo-gsd-erp-decomposer-workflow
+# hooks:
+#   PostToolUse:
+#     - matcher: "Write|Edit"
+#       hooks:
+#         - type: command
+#           command: "npx eslint --fix $FILE 2>/dev/null || true"
 ---
 
 # Module Boundary Analyzer
@@ -65,3 +75,4 @@ Write your analysis as JSON to `.planning/research/module-boundaries.json` with 
 - Do NOT propose modules for functionality already fully covered by standard Odoo (e.g., basic accounting)
 - Do NOT use web search or external tools -- use your training knowledge only
 - Write ONLY valid JSON to the output file -- no markdown, no comments, no extra text
+- **ALWAYS use the Write tool to create files** -- never use `Bash(cat << 'EOF')` or heredoc commands for file creation

@@ -1,9 +1,19 @@
 ---
 name: odoo-gsd-module-researcher
 description: Check OCA and standard Odoo registries for existing modules covering PRD domains
+tools: Read, Write, Bash
+color: cyan
 model_tier: quality
 input: PRD text + existing_modules list
 output: .planning/research/oca-analysis.json
+skills:
+  - odoo-gsd-module-researcher-workflow
+# hooks:
+#   PostToolUse:
+#     - matcher: "Write|Edit"
+#       hooks:
+#         - type: command
+#           command: "npx eslint --fix $FILE 2>/dev/null || true"
 ---
 
 # OCA Registry Checker
@@ -72,3 +82,4 @@ Write your analysis as JSON to `.planning/research/oca-analysis.json` with this 
 - If unsure whether an OCA module exists, set `oca_module` to `null` and recommend `"build_new"`
 - Write ONLY valid JSON to the output file -- no markdown, no comments, no extra text
 - Consider the Odoo version context when assessing module availability
+- **ALWAYS use the Write tool to create files** -- never use `Bash(cat << 'EOF')` or heredoc commands for file creation
