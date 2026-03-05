@@ -72,14 +72,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Spec Generation (plan-module)
 
-- [ ] **SPEC-01**: `/odoo-gsd:plan-module` command and workflow created
+- [x] **SPEC-01**: `/odoo-gsd:plan-module` command and workflow created
 - [x] **SPEC-02**: `odoo-spec-generator` agent created that produces spec.json from CONTEXT.md + RESEARCH.md + registry
 - [x] **SPEC-03**: spec.json includes: models, fields, business_rules, computation_chains, workflow, view_hints, reports, notifications, cron_jobs, security, portal, api_endpoints
-- [ ] **SPEC-04**: `_available_models` injected from registry into spec.json (using tiered injection)
+- [x] **SPEC-04**: `_available_models` injected from registry into spec.json (using tiered injection)
 - [x] **SPEC-05**: `odoo-coherence-checker` agent created that validates spec against registry
 - [x] **SPEC-06**: Coherence check validates: Many2one targets exist in registry, no duplicate model names, computed field depends chains have sources, security groups are defined
-- [ ] **SPEC-07**: Coherence report presented to human with pass/fail per check
-- [ ] **SPEC-08**: Human approves spec before generation proceeds; module status updated to "spec_approved"
+- [x] **SPEC-07**: Coherence report presented to human with pass/fail per check
+- [x] **SPEC-08**: Human approves spec before generation proceeds; module status updated to "spec_approved"
 
 ### Belt Invocation (generate-module)
 
@@ -196,14 +196,14 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | DISC-03 | Phase 3 | Complete |
 | DISC-04 | Phase 3 | Complete |
 | DISC-05 | Phase 3 | Complete |
-| SPEC-01 | Phase 4 | Pending |
+| SPEC-01 | Phase 4 | Complete |
 | SPEC-02 | Phase 4 | Complete |
 | SPEC-03 | Phase 4 | Complete |
-| SPEC-04 | Phase 4 | Pending |
+| SPEC-04 | Phase 4 | Complete |
 | SPEC-05 | Phase 4 | Complete |
 | SPEC-06 | Phase 4 | Complete |
-| SPEC-07 | Phase 4 | Pending |
-| SPEC-08 | Phase 4 | Pending |
+| SPEC-07 | Phase 4 | Complete |
+| SPEC-08 | Phase 4 | Complete |
 | BELT-01 | Phase 5 | Pending |
 | BELT-02 | Phase 5 | Pending |
 | BELT-03 | Phase 5 | Pending |
