@@ -64,11 +64,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Module Discussion (discuss-module)
 
-- [ ] **DISC-01**: `/odoo-gsd:discuss-module` command and workflow created
+- [x] **DISC-01**: `/odoo-gsd:discuss-module` command and workflow created
 - [x] **DISC-02**: Module type detected from name/description (fee, exam, student, faculty, HR, timetable, notification, portal, core)
 - [x] **DISC-03**: Module-type-specific question templates loaded (fee: monetary vs float, penalty method, payment channels; exam: grading scales, makeup policy; student: enrollment states, academic holds)
 - [x] **DISC-04**: `odoo-module-questioner` agent created with per-type expertise
-- [ ] **DISC-05**: Q&A output written to `.planning/modules/{module}/CONTEXT.md`
+- [x] **DISC-05**: Q&A output written to `.planning/modules/{module}/CONTEXT.md`
 
 ### Spec Generation (plan-module)
 
@@ -191,11 +191,11 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | NWRP-05 | Phase 2 | Complete |
 | NWRP-06 | Phase 2 | Complete |
 | NWRP-07 | Phase 2 | Complete |
-| DISC-01 | Phase 3 | Pending |
+| DISC-01 | Phase 3 | Complete |
 | DISC-02 | Phase 3 | Complete |
 | DISC-03 | Phase 3 | Complete |
 | DISC-04 | Phase 3 | Complete |
-| DISC-05 | Phase 3 | Pending |
+| DISC-05 | Phase 3 | Complete |
 | SPEC-01 | Phase 4 | Pending |
 | SPEC-02 | Phase 4 | Pending |
 | SPEC-03 | Phase 4 | Pending |
