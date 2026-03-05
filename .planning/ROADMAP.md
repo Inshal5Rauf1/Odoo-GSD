@@ -78,11 +78,12 @@ Plans:
   3. Coherence checker validates Many2one targets exist, no duplicate model names, computed field chains have sources, and security groups are defined -- presenting a pass/fail report to the human
   4. Human approves the spec and module status transitions to "spec_approved"
   5. Coherence tests pass covering Many2one validation, computation chain integrity, and spec coverage diffing
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — Coherence checker CJS library with 4 structural checks, tests, and CLI registration
+- [ ] 04-02-PLAN.md — Spec generator agent and spec reviewer agent creation with frontmatter tests
+- [ ] 04-03-PLAN.md — plan-module command and 10-step workflow wiring agents, coherence, and human approval
 
 ### Phase 5: Belt Integration and Generation Pipeline
 **Goal**: User can generate an Odoo module by invoking the odoo-gen belt via Task(), have the registry updated from the generation manifest, track progress across the entire ERP, and have end-to-end test coverage
@@ -111,5 +112,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 1. Fork Foundation and State Infrastructure | 3/3 | Complete   | 2026-03-05 |
 | 2. PRD Decomposition and ERP Init | 2/3 | In Progress|  |
 | 3. Module Discussion | 1/3 | In Progress|  |
-| 4. Spec Generation and Coherence | 0/2 | Not started | - |
+| 4. Spec Generation and Coherence | 0/3 | Not started | - |
 | 5. Belt Integration and Generation Pipeline | 0/3 | Not started | - |
