@@ -1,0 +1,236 @@
+# Requirements: odoo-gsd
+
+**Defined:** 2026-03-05
+**Core Value:** Cross-module coherence — every generated Odoo module must be referentially consistent with all other modules
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Fork Foundation
+
+- [ ] **FORK-01**: All 32 command files renamed from `/gsd:` to `/odoo-gsd:` prefix with zero remaining `/gsd:` references
+- [ ] **FORK-02**: All workflow files updated to reference `odoo-gsd` commands instead of `gsd` commands
+- [ ] **FORK-03**: All agent files updated to reference `odoo-gsd` paths and commands
+- [ ] **FORK-04**: 233+ hardcoded path references to `get-shit-done` renamed to `odoo-gsd` across all files
+- [ ] **FORK-05**: `bin/install.js` rewritten for Claude Code only (remove OpenCode, Gemini, Codex runtime support)
+- [ ] **FORK-06**: `bin/install.js` checks for odoo-gen at `~/.claude/odoo-gen/` (warn if missing, offer instructions)
+- [ ] **FORK-07**: `bin/install.js` checks for Python 3.8+ (required by odoo-gen-utils)
+- [ ] **FORK-08**: `CLAUDE.md` rewritten as Odoo ERP orchestrator context document with command reference, architecture description, state file locations, and rules
+- [ ] **FORK-09**: `package.json` renamed to `odoo-gsd` with updated description and repository URL
+- [ ] **FORK-10**: Verification grep confirms zero remaining `get-shit-done` or `/gsd:` references in codebase
+
+### Configuration
+
+- [ ] **CONF-01**: `bin/lib/config.js` extended with `odoo` config block schema (version, multi_company, localization, belt_install_path, default_depends, security_framework, scope_levels, notification_channels, canvas_integration, docker_image, addons_path, test_db)
+- [ ] **CONF-02**: Odoo config validation rules enforced (version must be 17.0 or 18.0, scope_levels non-empty array, belt_install_path existence check, notification_channels from allowed set)
+- [ ] **CONF-03**: `new-erp` command collects Odoo-specific config via interactive questions and writes `odoo` block to config.json
+
+### Model Registry
+
+- [ ] **REG-01**: `bin/lib/registry.js` (or `registry.cjs`) created with model registry CRUD operations (read full, read single model, update from manifest, validate, stats)
+- [ ] **REG-02**: Registry atomic writes implemented (write to .tmp file, rename to target)
+- [ ] **REG-03**: Registry versioning implemented (_meta.version incremented on each update, _meta.last_updated timestamp, _meta.modules_contributing list)
+- [ ] **REG-04**: Registry rollback implemented (previous version preserved, one-level undo on failed generation)
+- [ ] **REG-05**: Registry validation checks implemented (Many2one targets exist, no duplicate model names, required fields present)
+- [ ] **REG-06**: Registry stats command returns model count, field count, cross-module reference count
+- [ ] **REG-07**: CLI subcommands registered: `registry read`, `registry read-model`, `registry update`, `registry rollback`, `registry validate`, `registry stats`
+- [ ] **REG-08**: Tiered registry injection implemented (full models for direct depends, field-list-only for transitive depends, names-only for rest)
+
+### Module Status
+
+- [ ] **STAT-01**: `module_status.json` state file created with per-module status and tier structure
+- [ ] **STAT-02**: Module status transitions enforced (planned -> spec_approved -> generated -> checked -> shipped) with invalid transition rejection
+- [ ] **STAT-03**: Tier status computed from constituent module statuses (complete when all modules shipped)
+- [ ] **STAT-04**: Per-module artifact directory created at `.planning/modules/{module_name}/` with CONTEXT.md, spec.json, coherence-report.json, generation-manifest.json, check-report.json slots
+
+### Dependency Graph
+
+- [ ] **DEPG-01**: Module dependency graph constructed from module manifests (depends field)
+- [ ] **DEPG-02**: Topological sort implemented to determine generation order
+- [ ] **DEPG-03**: Circular dependency detection with clear error reporting
+- [ ] **DEPG-04**: Tier grouping implemented (foundation -> core -> operations -> communication) based on dependency depth
+- [ ] **DEPG-05**: Generation blocked if a module's dependencies have not reached "generated" status
+
+### PRD Decomposition (new-erp)
+
+- [ ] **NWRP-01**: `/odoo-gsd:new-erp` command and workflow created
+- [ ] **NWRP-02**: Odoo-specific config questions asked at project init (version, multi_company, localization, module scope, notification channels, deployment target)
+- [ ] **NWRP-03**: 4 parallel research agents spawned on PRD (module boundary analysis, OCA registry check, dependency mapping, computation chain identification)
+- [ ] **NWRP-04**: Research outputs merged into module dependency graph with phased generation order
+- [ ] **NWRP-05**: Human reviews and approves module decomposition before roadmap generation
+- [ ] **NWRP-06**: ROADMAP.md generated with dependency tiers as phases, each module as a phase detail section
+- [ ] **NWRP-07**: New agents created: `odoo-erp-decomposer`, `odoo-module-researcher`
+
+### Module Discussion (discuss-module)
+
+- [ ] **DISC-01**: `/odoo-gsd:discuss-module` command and workflow created
+- [ ] **DISC-02**: Module type detected from name/description (fee, exam, student, faculty, HR, timetable, notification, portal, core)
+- [ ] **DISC-03**: Module-type-specific question templates loaded (fee: monetary vs float, penalty method, payment channels; exam: grading scales, makeup policy; student: enrollment states, academic holds)
+- [ ] **DISC-04**: `odoo-module-questioner` agent created with per-type expertise
+- [ ] **DISC-05**: Q&A output written to `.planning/modules/{module}/CONTEXT.md`
+
+### Spec Generation (plan-module)
+
+- [ ] **SPEC-01**: `/odoo-gsd:plan-module` command and workflow created
+- [ ] **SPEC-02**: `odoo-spec-generator` agent created that produces spec.json from CONTEXT.md + RESEARCH.md + registry
+- [ ] **SPEC-03**: spec.json includes: models, fields, business_rules, computation_chains, workflow, view_hints, reports, notifications, cron_jobs, security, portal, api_endpoints
+- [ ] **SPEC-04**: `_available_models` injected from registry into spec.json (using tiered injection)
+- [ ] **SPEC-05**: `odoo-coherence-checker` agent created that validates spec against registry
+- [ ] **SPEC-06**: Coherence check validates: Many2one targets exist in registry, no duplicate model names, computed field depends chains have sources, security groups are defined
+- [ ] **SPEC-07**: Coherence report presented to human with pass/fail per check
+- [ ] **SPEC-08**: Human approves spec before generation proceeds; module status updated to "spec_approved"
+
+### Belt Invocation (generate-module)
+
+- [ ] **BELT-01**: `/odoo-gsd:generate-module` command and workflow created
+- [ ] **BELT-02**: spec.json loaded and registry injected as `_available_models` for belt context
+- [ ] **BELT-03**: odoo-gen pipeline spawned as `Task()` subagent with fresh context
+- [ ] **BELT-04**: On success: generation manifest parsed, model registry updated atomically with new models/fields, module status updated to "generated"
+- [ ] **BELT-05**: On failure: structured error report presented with retry/revise-spec/skip options
+- [ ] **BELT-06**: Failed module blocks entire tier until manually resolved (no silent skip)
+- [ ] **BELT-07**: Git commit created per successful generation: `feat({module_name}): generate module from spec v{version}`
+
+### Existing Agents Rewrite
+
+- [ ] **AGNT-01**: `researcher.md` agent specialized for Odoo research (OCA module registry, Odoo docs, field type patterns)
+- [ ] **AGNT-02**: `planner.md` agent specialized for Odoo module planning (spec.json structure, model decomposition, dependency analysis)
+- [ ] **AGNT-03**: `executor.md` agent specialized for belt orchestration (loading spec, injecting registry, invoking odoo-gen)
+- [ ] **AGNT-04**: `reviewer.md` agent specialized for Odoo review (model naming, security patterns, pylint-odoo rules)
+- [ ] **AGNT-05**: `verifier.md` agent specialized for Odoo verification (Docker install test, cross-module validation)
+
+### Progress & Status
+
+- [ ] **PROG-01**: `/odoo-gsd:progress` command extended with module status table (planned/spec_approved/generated/checked/shipped per module)
+- [ ] **PROG-02**: Progress includes registry stats (total models, total fields, cross-module references)
+- [ ] **PROG-03**: Progress includes tier completion status and overall ERP readiness percentage
+
+### Testing
+
+- [ ] **TEST-01**: `tests/registry.test.js` created covering registry CRUD, atomic updates, rollback, cross-module validation, duplicate detection
+- [ ] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
+- [ ] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
+- [ ] **TEST-04**: `tests/belt-integration.test.js` created covering spec.json formatting, registry injection, manifest parsing, registry update from manifest
+- [ ] **TEST-05**: Existing GSD tests updated to pass with renamed command prefix and new config schema
+- [ ] **TEST-06**: 80%+ test coverage across new code (registry, module-status, coherence, belt-integration)
+
+## v2 Requirements
+
+Deferred to future milestone. Tracked but not in current roadmap.
+
+### Verification & Checking
+
+- **CHCK-01**: `/odoo-gsd:check-module` command with 4-level checker (structural, cross-module, spec coverage, Docker integration)
+- **CHCK-02**: `/odoo-gsd:audit-erp` command with full ERP integration audit (Docker install all, integration tests, production checklist)
+- **CHCK-03**: `/odoo-gsd:complete-phase` with registry archival and tier release tagging
+
+### Advanced State
+
+- **ADVS-01**: Computation chain tracking (`computation_chains.json`) with chain step completion and integrity validation
+- **ADVS-02**: Security scope framework (`security_scope.json`) with dynamic RBAC, 5 scope levels, record rule templates
+- **ADVS-03**: On-demand third-party model scanning (base/OCA models into registry when depends declared)
+
+### Brownfield & Utilities
+
+- **BRWN-01**: `/odoo-gsd:map-erp` command (manifest parser, model AST analyzer, security scanner, view pattern detector)
+- **BRWN-02**: `/odoo-gsd:quick` command (quick field addition, bug fix, view modification with registry update)
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Parallel module generation | Docker exclusivity, registry race conditions, complexity outweighs benefit at 20 modules |
+| Direct Odoo code generation | Belt (odoo-gen) handles code gen; orchestrator orchestrates only |
+| Auto-fix failed modules | Silent fixes create insidious bugs; human must decide retry/revise/skip |
+| Real-time registry sync via XML-RPC | Registry is build artifact, not runtime mirror; adds fragile runtime dependency |
+| Multi-runtime support (OpenCode, Gemini, Codex) | Task() subagent pattern is Claude Code specific and foundational |
+| GUI dashboard | Massive scope increase for CLI tool used by one team; enhance progress command instead |
+| Automatic dependency resolution | Silent dependency addition risks circular deps and bloat; coherence checker flags, human adds |
+| Full base Odoo model pre-population | 200+ models adds noise; on-demand scanning (v2) is sufficient |
+| odoo-gen belt development | Separate repo, separate concern |
+| odoo-gen-utils Python CLI | Separate repo, separate concern |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FORK-01 | Phase 1 | Pending |
+| FORK-02 | Phase 1 | Pending |
+| FORK-03 | Phase 1 | Pending |
+| FORK-04 | Phase 1 | Pending |
+| FORK-05 | Phase 1 | Pending |
+| FORK-06 | Phase 1 | Pending |
+| FORK-07 | Phase 1 | Pending |
+| FORK-08 | Phase 1 | Pending |
+| FORK-09 | Phase 1 | Pending |
+| FORK-10 | Phase 1 | Pending |
+| CONF-01 | Phase 1 | Pending |
+| CONF-02 | Phase 1 | Pending |
+| CONF-03 | Phase 2 | Pending |
+| REG-01 | Phase 1 | Pending |
+| REG-02 | Phase 1 | Pending |
+| REG-03 | Phase 1 | Pending |
+| REG-04 | Phase 1 | Pending |
+| REG-05 | Phase 1 | Pending |
+| REG-06 | Phase 1 | Pending |
+| REG-07 | Phase 1 | Pending |
+| REG-08 | Phase 2 | Pending |
+| STAT-01 | Phase 1 | Pending |
+| STAT-02 | Phase 1 | Pending |
+| STAT-03 | Phase 1 | Pending |
+| STAT-04 | Phase 1 | Pending |
+| DEPG-01 | Phase 1 | Pending |
+| DEPG-02 | Phase 1 | Pending |
+| DEPG-03 | Phase 1 | Pending |
+| DEPG-04 | Phase 1 | Pending |
+| DEPG-05 | Phase 1 | Pending |
+| NWRP-01 | Phase 2 | Pending |
+| NWRP-02 | Phase 2 | Pending |
+| NWRP-03 | Phase 2 | Pending |
+| NWRP-04 | Phase 2 | Pending |
+| NWRP-05 | Phase 2 | Pending |
+| NWRP-06 | Phase 2 | Pending |
+| NWRP-07 | Phase 2 | Pending |
+| DISC-01 | Phase 3 | Pending |
+| DISC-02 | Phase 3 | Pending |
+| DISC-03 | Phase 3 | Pending |
+| DISC-04 | Phase 3 | Pending |
+| DISC-05 | Phase 3 | Pending |
+| SPEC-01 | Phase 4 | Pending |
+| SPEC-02 | Phase 4 | Pending |
+| SPEC-03 | Phase 4 | Pending |
+| SPEC-04 | Phase 4 | Pending |
+| SPEC-05 | Phase 4 | Pending |
+| SPEC-06 | Phase 4 | Pending |
+| SPEC-07 | Phase 4 | Pending |
+| SPEC-08 | Phase 4 | Pending |
+| BELT-01 | Phase 5 | Pending |
+| BELT-02 | Phase 5 | Pending |
+| BELT-03 | Phase 5 | Pending |
+| BELT-04 | Phase 5 | Pending |
+| BELT-05 | Phase 5 | Pending |
+| BELT-06 | Phase 5 | Pending |
+| BELT-07 | Phase 5 | Pending |
+| AGNT-01 | Phase 3 | Pending |
+| AGNT-02 | Phase 4 | Pending |
+| AGNT-03 | Phase 5 | Pending |
+| AGNT-04 | Phase 4 | Pending |
+| AGNT-05 | Phase 5 | Pending |
+| PROG-01 | Phase 5 | Pending |
+| PROG-02 | Phase 5 | Pending |
+| PROG-03 | Phase 5 | Pending |
+| TEST-01 | Phase 1 | Pending |
+| TEST-02 | Phase 1 | Pending |
+| TEST-03 | Phase 4 | Pending |
+| TEST-04 | Phase 5 | Pending |
+| TEST-05 | Phase 1 | Pending |
+| TEST-06 | Phase 5 | Pending |
+
+**Coverage:**
+- v1 requirements: 66 total
+- Mapped to phases: 66
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-03-05*
+*Last updated: 2026-03-05 after initial definition*
