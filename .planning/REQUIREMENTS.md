@@ -22,19 +22,19 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Configuration
 
-- [ ] **CONF-01**: `bin/lib/config.js` extended with `odoo` config block schema (version, multi_company, localization, belt_install_path, default_depends, security_framework, scope_levels, notification_channels, canvas_integration, docker_image, addons_path, test_db)
-- [ ] **CONF-02**: Odoo config validation rules enforced (version must be 17.0 or 18.0, scope_levels non-empty array, belt_install_path existence check, notification_channels from allowed set)
+- [x] **CONF-01**: `bin/lib/config.js` extended with `odoo` config block schema (version, multi_company, localization, belt_install_path, default_depends, security_framework, scope_levels, notification_channels, canvas_integration, docker_image, addons_path, test_db)
+- [x] **CONF-02**: Odoo config validation rules enforced (version must be 17.0 or 18.0, scope_levels non-empty array, belt_install_path existence check, notification_channels from allowed set)
 - [ ] **CONF-03**: `new-erp` command collects Odoo-specific config via interactive questions and writes `odoo` block to config.json
 
 ### Model Registry
 
-- [ ] **REG-01**: `bin/lib/registry.js` (or `registry.cjs`) created with model registry CRUD operations (read full, read single model, update from manifest, validate, stats)
-- [ ] **REG-02**: Registry atomic writes implemented (write to .tmp file, rename to target)
-- [ ] **REG-03**: Registry versioning implemented (_meta.version incremented on each update, _meta.last_updated timestamp, _meta.modules_contributing list)
-- [ ] **REG-04**: Registry rollback implemented (previous version preserved, one-level undo on failed generation)
-- [ ] **REG-05**: Registry validation checks implemented (Many2one targets exist, no duplicate model names, required fields present)
-- [ ] **REG-06**: Registry stats command returns model count, field count, cross-module reference count
-- [ ] **REG-07**: CLI subcommands registered: `registry read`, `registry read-model`, `registry update`, `registry rollback`, `registry validate`, `registry stats`
+- [x] **REG-01**: `bin/lib/registry.js` (or `registry.cjs`) created with model registry CRUD operations (read full, read single model, update from manifest, validate, stats)
+- [x] **REG-02**: Registry atomic writes implemented (write to .tmp file, rename to target)
+- [x] **REG-03**: Registry versioning implemented (_meta.version incremented on each update, _meta.last_updated timestamp, _meta.modules_contributing list)
+- [x] **REG-04**: Registry rollback implemented (previous version preserved, one-level undo on failed generation)
+- [x] **REG-05**: Registry validation checks implemented (Many2one targets exist, no duplicate model names, required fields present)
+- [x] **REG-06**: Registry stats command returns model count, field count, cross-module reference count
+- [x] **REG-07**: CLI subcommands registered: `registry read`, `registry read-model`, `registry update`, `registry rollback`, `registry validate`, `registry stats`
 - [ ] **REG-08**: Tiered registry injection implemented (full models for direct depends, field-list-only for transitive depends, names-only for rest)
 
 ### Module Status
@@ -107,7 +107,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Testing
 
-- [ ] **TEST-01**: `tests/registry.test.js` created covering registry CRUD, atomic updates, rollback, cross-module validation, duplicate detection
+- [x] **TEST-01**: `tests/registry.test.js` created covering registry CRUD, atomic updates, rollback, cross-module validation, duplicate detection
 - [x] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
 - [ ] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
 - [ ] **TEST-04**: `tests/belt-integration.test.js` created covering spec.json formatting, registry injection, manifest parsing, registry update from manifest
@@ -164,16 +164,16 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | FORK-08 | Phase 1 | Complete |
 | FORK-09 | Phase 1 | Complete |
 | FORK-10 | Phase 1 | Complete |
-| CONF-01 | Phase 1 | Pending |
-| CONF-02 | Phase 1 | Pending |
+| CONF-01 | Phase 1 | Complete |
+| CONF-02 | Phase 1 | Complete |
 | CONF-03 | Phase 2 | Pending |
-| REG-01 | Phase 1 | Pending |
-| REG-02 | Phase 1 | Pending |
-| REG-03 | Phase 1 | Pending |
-| REG-04 | Phase 1 | Pending |
-| REG-05 | Phase 1 | Pending |
-| REG-06 | Phase 1 | Pending |
-| REG-07 | Phase 1 | Pending |
+| REG-01 | Phase 1 | Complete |
+| REG-02 | Phase 1 | Complete |
+| REG-03 | Phase 1 | Complete |
+| REG-04 | Phase 1 | Complete |
+| REG-05 | Phase 1 | Complete |
+| REG-06 | Phase 1 | Complete |
+| REG-07 | Phase 1 | Complete |
 | REG-08 | Phase 2 | Pending |
 | STAT-01 | Phase 1 | Complete |
 | STAT-02 | Phase 1 | Complete |
@@ -219,7 +219,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | PROG-01 | Phase 5 | Pending |
 | PROG-02 | Phase 5 | Pending |
 | PROG-03 | Phase 5 | Pending |
-| TEST-01 | Phase 1 | Pending |
+| TEST-01 | Phase 1 | Complete |
 | TEST-02 | Phase 1 | Complete |
 | TEST-03 | Phase 4 | Pending |
 | TEST-04 | Phase 5 | Pending |
