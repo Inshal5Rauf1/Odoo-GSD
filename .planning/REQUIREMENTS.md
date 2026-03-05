@@ -73,8 +73,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Spec Generation (plan-module)
 
 - [ ] **SPEC-01**: `/odoo-gsd:plan-module` command and workflow created
-- [ ] **SPEC-02**: `odoo-spec-generator` agent created that produces spec.json from CONTEXT.md + RESEARCH.md + registry
-- [ ] **SPEC-03**: spec.json includes: models, fields, business_rules, computation_chains, workflow, view_hints, reports, notifications, cron_jobs, security, portal, api_endpoints
+- [x] **SPEC-02**: `odoo-spec-generator` agent created that produces spec.json from CONTEXT.md + RESEARCH.md + registry
+- [x] **SPEC-03**: spec.json includes: models, fields, business_rules, computation_chains, workflow, view_hints, reports, notifications, cron_jobs, security, portal, api_endpoints
 - [ ] **SPEC-04**: `_available_models` injected from registry into spec.json (using tiered injection)
 - [ ] **SPEC-05**: `odoo-coherence-checker` agent created that validates spec against registry
 - [ ] **SPEC-06**: Coherence check validates: Many2one targets exist in registry, no duplicate model names, computed field depends chains have sources, security groups are defined
@@ -94,9 +94,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Existing Agents Rewrite
 
 - [x] **AGNT-01**: `researcher.md` agent specialized for Odoo research (OCA module registry, Odoo docs, field type patterns)
-- [ ] **AGNT-02**: `planner.md` agent specialized for Odoo module planning (spec.json structure, model decomposition, dependency analysis)
+- [x] **AGNT-02**: `planner.md` agent specialized for Odoo module planning (spec.json structure, model decomposition, dependency analysis)
 - [ ] **AGNT-03**: `executor.md` agent specialized for belt orchestration (loading spec, injecting registry, invoking odoo-gen)
-- [ ] **AGNT-04**: `reviewer.md` agent specialized for Odoo review (model naming, security patterns, pylint-odoo rules)
+- [x] **AGNT-04**: `reviewer.md` agent specialized for Odoo review (model naming, security patterns, pylint-odoo rules)
 - [ ] **AGNT-05**: `verifier.md` agent specialized for Odoo verification (Docker install test, cross-module validation)
 
 ### Progress & Status
@@ -197,8 +197,8 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | DISC-04 | Phase 3 | Complete |
 | DISC-05 | Phase 3 | Complete |
 | SPEC-01 | Phase 4 | Pending |
-| SPEC-02 | Phase 4 | Pending |
-| SPEC-03 | Phase 4 | Pending |
+| SPEC-02 | Phase 4 | Complete |
+| SPEC-03 | Phase 4 | Complete |
 | SPEC-04 | Phase 4 | Pending |
 | SPEC-05 | Phase 4 | Pending |
 | SPEC-06 | Phase 4 | Pending |
@@ -212,9 +212,9 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | BELT-06 | Phase 5 | Pending |
 | BELT-07 | Phase 5 | Pending |
 | AGNT-01 | Phase 3 | Complete |
-| AGNT-02 | Phase 4 | Pending |
+| AGNT-02 | Phase 4 | Complete |
 | AGNT-03 | Phase 5 | Pending |
-| AGNT-04 | Phase 4 | Pending |
+| AGNT-04 | Phase 4 | Complete |
 | AGNT-05 | Phase 5 | Pending |
 | PROG-01 | Phase 5 | Pending |
 | PROG-02 | Phase 5 | Pending |
