@@ -76,8 +76,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SPEC-02**: `odoo-spec-generator` agent created that produces spec.json from CONTEXT.md + RESEARCH.md + registry
 - [x] **SPEC-03**: spec.json includes: models, fields, business_rules, computation_chains, workflow, view_hints, reports, notifications, cron_jobs, security, portal, api_endpoints
 - [ ] **SPEC-04**: `_available_models` injected from registry into spec.json (using tiered injection)
-- [ ] **SPEC-05**: `odoo-coherence-checker` agent created that validates spec against registry
-- [ ] **SPEC-06**: Coherence check validates: Many2one targets exist in registry, no duplicate model names, computed field depends chains have sources, security groups are defined
+- [x] **SPEC-05**: `odoo-coherence-checker` agent created that validates spec against registry
+- [x] **SPEC-06**: Coherence check validates: Many2one targets exist in registry, no duplicate model names, computed field depends chains have sources, security groups are defined
 - [ ] **SPEC-07**: Coherence report presented to human with pass/fail per check
 - [ ] **SPEC-08**: Human approves spec before generation proceeds; module status updated to "spec_approved"
 
@@ -109,7 +109,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TEST-01**: `tests/registry.test.js` created covering registry CRUD, atomic updates, rollback, cross-module validation, duplicate detection
 - [x] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
-- [ ] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
+- [x] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
 - [ ] **TEST-04**: `tests/belt-integration.test.js` created covering spec.json formatting, registry injection, manifest parsing, registry update from manifest
 - [x] **TEST-05**: Existing GSD tests updated to pass with renamed command prefix and new config schema
 - [ ] **TEST-06**: 80%+ test coverage across new code (registry, module-status, coherence, belt-integration)
@@ -200,8 +200,8 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | SPEC-02 | Phase 4 | Complete |
 | SPEC-03 | Phase 4 | Complete |
 | SPEC-04 | Phase 4 | Pending |
-| SPEC-05 | Phase 4 | Pending |
-| SPEC-06 | Phase 4 | Pending |
+| SPEC-05 | Phase 4 | Complete |
+| SPEC-06 | Phase 4 | Complete |
 | SPEC-07 | Phase 4 | Pending |
 | SPEC-08 | Phase 4 | Pending |
 | BELT-01 | Phase 5 | Pending |
@@ -221,7 +221,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | PROG-03 | Phase 5 | Pending |
 | TEST-01 | Phase 1 | Complete |
 | TEST-02 | Phase 1 | Complete |
-| TEST-03 | Phase 4 | Pending |
+| TEST-03 | Phase 4 | Complete |
 | TEST-04 | Phase 5 | Pending |
 | TEST-05 | Phase 1 | Complete |
 | TEST-06 | Phase 5 | Pending |
