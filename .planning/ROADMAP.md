@@ -30,12 +30,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Module status transitions enforce the planned->spec_approved->generated->checked->shipped lifecycle, rejecting invalid transitions
   4. Dependency graph produces a topological generation order and rejects circular dependencies with a clear error message
   5. All tests pass (`node --test`) with 80%+ coverage across registry, module-status, and dependency-graph code
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Fork rename: directory structure, CLI entry point, all 233+ references, install.js rewrite, CLAUDE.md
+- [ ] 01-02-PLAN.md — Odoo config extension and model registry CRUD with atomic writes, rollback, validation, stats
+- [ ] 01-03-PLAN.md — Module status lifecycle state machine and dependency graph with toposort, tiers, generation blocking
 
 ### Phase 2: PRD Decomposition and ERP Init
 **Goal**: User can initialize an Odoo ERP project from a PRD, have it decomposed into modules by parallel research agents, review the dependency graph, and approve a tiered roadmap with modules as phases
@@ -105,7 +105,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fork Foundation and State Infrastructure | 0/3 | Not started | - |
+| 1. Fork Foundation and State Infrastructure | 0/3 | Planning complete | - |
 | 2. PRD Decomposition and ERP Init | 0/2 | Not started | - |
 | 3. Module Discussion | 0/1 | Not started | - |
 | 4. Spec Generation and Coherence | 0/2 | Not started | - |
