@@ -140,6 +140,7 @@ const commands = require('./lib/commands.cjs');
 const init = require('./lib/init.cjs');
 const frontmatter = require('./lib/frontmatter.cjs');
 const moduleStatus = require('./lib/module-status.cjs');
+const registryMod = require('./lib/registry.cjs');
 const depGraph = require('./lib/dependency-graph.cjs');
 
 // ─── CLI Router ───────────────────────────────────────────────────────────────
@@ -616,6 +617,33 @@ async function main() {
         moduleStatus.cmdTierStatus(cwd, raw);
       } else {
         error('Unknown module-status subcommand. Available: read, get, init, transition, tiers');
+      }
+      break;
+    }
+
+    case 'registry': {
+      const registrySub = args[1];
+      switch (registrySub) {
+        case 'read':
+          registryMod.cmdRegistryRead(cwd, raw);
+          break;
+        case 'read-model':
+          registryMod.cmdRegistryReadModel(cwd, args[2], raw);
+          break;
+        case 'update':
+          registryMod.cmdRegistryUpdate(cwd, args[2], raw);
+          break;
+        case 'rollback':
+          registryMod.cmdRegistryRollback(cwd, raw);
+          break;
+        case 'validate':
+          registryMod.cmdRegistryValidate(cwd, raw);
+          break;
+        case 'stats':
+          registryMod.cmdRegistryStats(cwd, raw);
+          break;
+        default:
+          error(`Unknown registry subcommand: ${registrySub}. Available: read, read-model, update, rollback, validate, stats`);
       }
       break;
     }
