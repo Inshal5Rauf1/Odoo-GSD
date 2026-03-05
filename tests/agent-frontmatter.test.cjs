@@ -179,3 +179,98 @@ describe('AGENT: required frontmatter fields', () => {
     });
   }
 });
+
+// ─── Spec Generator Agent ───────────────────────────────────────────────────
+
+describe('SPEC-GEN: spec generator agent', () => {
+  const SPEC_GEN_FILE = path.join(AGENTS_DIR, 'odoo-gsd-spec-generator.md');
+
+  test('odoo-gsd-spec-generator.md exists', () => {
+    assert.ok(fs.existsSync(SPEC_GEN_FILE), 'spec generator agent file missing');
+  });
+
+  test('frontmatter has name containing spec-generator', () => {
+    const content = fs.readFileSync(SPEC_GEN_FILE, 'utf-8');
+    const frontmatter = content.split('---')[1] || '';
+    assert.ok(
+      frontmatter.includes('name: odoo-gsd-spec-generator') || frontmatter.includes("name: 'odoo-gsd-spec-generator'"),
+      'spec generator name field must contain spec-generator'
+    );
+  });
+
+  test('frontmatter has description', () => {
+    const content = fs.readFileSync(SPEC_GEN_FILE, 'utf-8');
+    const frontmatter = content.split('---')[1] || '';
+    assert.ok(frontmatter.includes('description:'), 'spec generator missing description');
+  });
+
+  test('tools include Write (file-writing agent)', () => {
+    const content = fs.readFileSync(SPEC_GEN_FILE, 'utf-8');
+    const toolsMatch = content.match(/^tools:\s*(.+)$/m);
+    assert.ok(toolsMatch, 'spec generator missing tools field');
+    assert.ok(toolsMatch[1].includes('Write'), 'spec generator must have Write tool (produces spec.json)');
+  });
+
+  test('instructions mention all 12 spec.json sections plus _available_models', () => {
+    const content = fs.readFileSync(SPEC_GEN_FILE, 'utf-8');
+    const requiredSections = [
+      'models', 'business_rules', 'computation_chains', 'workflow',
+      'view_hints', 'reports', 'notifications', 'cron_jobs',
+      'security', 'portal', 'api_endpoints', '_available_models'
+    ];
+    for (const section of requiredSections) {
+      assert.ok(
+        content.includes(section),
+        `spec generator missing section reference: ${section}`
+      );
+    }
+  });
+});
+
+// ─── Spec Reviewer Agent ────────────────────────────────────────────────────
+
+describe('SPEC-REV: spec reviewer agent', () => {
+  const SPEC_REV_FILE = path.join(AGENTS_DIR, 'odoo-gsd-spec-reviewer.md');
+
+  test('odoo-gsd-spec-reviewer.md exists', () => {
+    assert.ok(fs.existsSync(SPEC_REV_FILE), 'spec reviewer agent file missing');
+  });
+
+  test('frontmatter has name containing spec-reviewer', () => {
+    const content = fs.readFileSync(SPEC_REV_FILE, 'utf-8');
+    const frontmatter = content.split('---')[1] || '';
+    assert.ok(
+      frontmatter.includes('name: odoo-gsd-spec-reviewer') || frontmatter.includes("name: 'odoo-gsd-spec-reviewer'"),
+      'spec reviewer name field must contain spec-reviewer'
+    );
+  });
+
+  test('frontmatter has description', () => {
+    const content = fs.readFileSync(SPEC_REV_FILE, 'utf-8');
+    const frontmatter = content.split('---')[1] || '';
+    assert.ok(frontmatter.includes('description:'), 'spec reviewer missing description');
+  });
+
+  test('tools do NOT include Write (read-only agent)', () => {
+    const content = fs.readFileSync(SPEC_REV_FILE, 'utf-8');
+    const toolsMatch = content.match(/^tools:\s*(.+)$/m);
+    assert.ok(toolsMatch, 'spec reviewer missing tools field');
+    assert.ok(
+      !toolsMatch[1].includes('Write'),
+      'spec reviewer must NOT have Write tool (read-only presentation agent)'
+    );
+  });
+
+  test('instructions reference coherence report checks', () => {
+    const content = fs.readFileSync(SPEC_REV_FILE, 'utf-8');
+    const requiredChecks = [
+      'many2one_targets', 'duplicate_models', 'computed_depends', 'security_groups'
+    ];
+    for (const check of requiredChecks) {
+      assert.ok(
+        content.includes(check),
+        `spec reviewer missing coherence check reference: ${check}`
+      );
+    }
+  });
+});
