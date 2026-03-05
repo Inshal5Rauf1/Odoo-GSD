@@ -46,11 +46,12 @@ Plans:
   2. Four parallel research agents analyze the PRD and produce a merged module dependency graph with tier assignments
   3. Human is presented with the module decomposition for review and can approve or request changes before roadmap generation
   4. Tiered registry injection works (full models for direct depends, field-list for transitive, names-only for rest)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Tiered registry injection (REG-08) and config validation extensions for new Odoo keys
+- [ ] 02-02-PLAN.md — new-erp command, workflow (Stage A + B), and 2 dedicated agent files
+- [ ] 02-03-PLAN.md — Merge logic, human approval, module init, and ROADMAP.md generation with tests
 
 ### Phase 3: Module Discussion
 **Goal**: User can run an interactive discussion for any module that asks domain-specific questions based on module type, producing a rich CONTEXT.md that captures design decisions before spec generation
@@ -106,7 +107,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fork Foundation and State Infrastructure | 3/3 | Complete   | 2026-03-05 |
-| 2. PRD Decomposition and ERP Init | 0/2 | Not started | - |
+| 2. PRD Decomposition and ERP Init | 0/3 | Not started | - |
 | 3. Module Discussion | 0/1 | Not started | - |
 | 4. Spec Generation and Coherence | 0/2 | Not started | - |
 | 5. Belt Integration and Generation Pipeline | 0/3 | Not started | - |
