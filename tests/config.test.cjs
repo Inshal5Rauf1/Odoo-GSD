@@ -353,3 +353,58 @@ describe('config-get command', () => {
     assert.strictEqual(result.success, false);
   });
 });
+
+// ─── odoo config block (CONF-01, CONF-02) ──────────────────────────────────
+
+describe('odoo config block', () => {
+  let tmpDir;
+
+  beforeEach(() => {
+    tmpDir = createTempProject();
+    runGsdTools('config-ensure-section', tmpDir);
+  });
+
+  afterEach(() => {
+    cleanup(tmpDir);
+  });
+
+  test('config set odoo.version 17.0 succeeds and config get returns it', () => {
+    const set = runGsdTools('config-set odoo.version 17.0', tmpDir);
+    assert.ok(set.success, `Set failed: ${set.error}`);
+
+    const get = runGsdTools('config-get odoo.version', tmpDir);
+    assert.ok(get.success, `Get failed: ${get.error}`);
+    const val = JSON.parse(get.output);
+    assert.strictEqual(val, '17.0', 'odoo.version should be stored as string "17.0"');
+  });
+
+  test('config set odoo.version 16.0 fails validation (only 17.0/18.0 allowed)', () => {
+    const result = runGsdTools('config-set odoo.version 16.0', tmpDir);
+    // With validation in config.cjs, this should fail
+    assert.strictEqual(result.success, false, 'Should reject version 16.0');
+    assert.ok(result.error.includes('17.0') || result.error.includes('18.0'),
+      `Error should mention valid versions: ${result.error}`);
+  });
+
+  test('config set odoo.scope_levels with valid array succeeds', () => {
+    const result = runGsdTools(
+      ['config-set', 'odoo.scope_levels', '["foundation","core"]'],
+      tmpDir
+    );
+    assert.ok(result.success, `Set failed: ${result.error}`);
+
+    const config = readConfig(tmpDir);
+    assert.ok(Array.isArray(config.odoo.scope_levels), 'scope_levels should be an array');
+    assert.deepStrictEqual(config.odoo.scope_levels, ['foundation', 'core']);
+  });
+
+  test('config without odoo block does not break existing config operations', () => {
+    // Existing config has no odoo block -- verify standard operations still work
+    const set = runGsdTools('config-set model_profile quality', tmpDir);
+    assert.ok(set.success, `Set failed: ${set.error}`);
+
+    const get = runGsdTools('config-get model_profile', tmpDir);
+    assert.ok(get.success, `Get failed: ${get.error}`);
+    assert.strictEqual(JSON.parse(get.output), 'quality');
+  });
+});

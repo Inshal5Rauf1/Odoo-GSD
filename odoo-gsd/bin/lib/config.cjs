@@ -81,6 +81,41 @@ function cmdConfigEnsureSection(cwd, raw) {
   }
 }
 
+// ─── Odoo Config Validation ──────────────────────────────────────────────────
+
+const VALID_ODOO_VERSIONS = ['17.0', '18.0'];
+const VALID_NOTIFICATION_CHANNELS = ['email', 'sms', 'push', 'in_app'];
+
+/**
+ * Validate odoo-specific config keys before setting.
+ * Returns null if valid, or an error message string if invalid.
+ */
+function validateOdooConfigKey(keyPath, parsedValue, rawValue) {
+  if (keyPath === 'odoo.version') {
+    // Use the raw string value to preserve "17.0" vs "17" distinction
+    const strVal = rawValue !== undefined ? String(rawValue) : String(parsedValue);
+    if (!VALID_ODOO_VERSIONS.includes(strVal)) {
+      return `Invalid odoo.version: "${strVal}". Must be one of: ${VALID_ODOO_VERSIONS.join(', ')}`;
+    }
+  }
+  if (keyPath === 'odoo.scope_levels') {
+    if (!Array.isArray(parsedValue) || parsedValue.length === 0) {
+      return 'odoo.scope_levels must be a non-empty array';
+    }
+  }
+  if (keyPath === 'odoo.notification_channels') {
+    if (!Array.isArray(parsedValue)) {
+      return 'odoo.notification_channels must be an array';
+    }
+    for (const ch of parsedValue) {
+      if (!VALID_NOTIFICATION_CHANNELS.includes(ch)) {
+        return `Invalid notification channel: "${ch}". Allowed: ${VALID_NOTIFICATION_CHANNELS.join(', ')}`;
+      }
+    }
+  }
+  return null;
+}
+
 function cmdConfigSet(cwd, keyPath, value, raw) {
   const configPath = path.join(cwd, '.planning', 'config.json');
 
@@ -88,11 +123,29 @@ function cmdConfigSet(cwd, keyPath, value, raw) {
     error('Usage: config-set <key.path> <value>');
   }
 
-  // Parse value (handle booleans and numbers)
+  // Parse value (handle booleans, numbers, and JSON arrays/objects)
   let parsedValue = value;
   if (value === 'true') parsedValue = true;
   else if (value === 'false') parsedValue = false;
-  else if (!isNaN(value) && value !== '') parsedValue = Number(value);
+  else if (typeof value === 'string' && (value.startsWith('[') || value.startsWith('{'))) {
+    try {
+      parsedValue = JSON.parse(value);
+    } catch {
+      // Keep as string if JSON parse fails
+    }
+  } else if (!isNaN(value) && value !== '') parsedValue = Number(value);
+
+  // Validate odoo-specific keys (use original string value for version check)
+  if (keyPath.startsWith('odoo.')) {
+    const validationError = validateOdooConfigKey(keyPath, parsedValue, value);
+    if (validationError) {
+      error(validationError);
+    }
+    // Preserve odoo.version as string (e.g., "17.0" not 17)
+    if (keyPath === 'odoo.version') {
+      parsedValue = String(value);
+    }
+  }
 
   // Load existing config or start with empty object
   let config = {};
