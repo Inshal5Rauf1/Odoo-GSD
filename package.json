@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Odoo ERP module orchestrator for Claude Code",
   "bin": {
-    "odoo-gsd": "bin/install.js"
+    "odoo-gsd": "odoo-gsd/bin/install.js"
   },
   "files": [
     "bin",
