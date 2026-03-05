@@ -142,6 +142,7 @@ const frontmatter = require('./lib/frontmatter.cjs');
 const moduleStatus = require('./lib/module-status.cjs');
 const registryMod = require('./lib/registry.cjs');
 const depGraph = require('./lib/dependency-graph.cjs');
+const coherence = require('./lib/coherence.cjs');
 
 // ─── CLI Router ───────────────────────────────────────────────────────────────
 
@@ -644,6 +645,23 @@ async function main() {
           break;
         default:
           error(`Unknown registry subcommand: ${registrySub}. Available: read, read-model, update, rollback, validate, stats`);
+      }
+      break;
+    }
+
+    case 'coherence': {
+      const subcommand = args[1];
+      if (subcommand === 'check') {
+        const specIdx = args.indexOf('--spec');
+        const regIdx = args.indexOf('--registry');
+        coherence.cmdCoherenceCheck(
+          cwd,
+          specIdx !== -1 ? args[specIdx + 1] : null,
+          regIdx !== -1 ? args[regIdx + 1] : null,
+          raw
+        );
+      } else {
+        error('Unknown coherence subcommand. Available: check');
       }
       break;
     }
