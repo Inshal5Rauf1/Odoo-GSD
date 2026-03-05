@@ -84,7 +84,10 @@ function cmdConfigEnsureSection(cwd, raw) {
 // ─── Odoo Config Validation ──────────────────────────────────────────────────
 
 const VALID_ODOO_VERSIONS = ['17.0', '18.0'];
-const VALID_NOTIFICATION_CHANNELS = ['email', 'sms', 'push', 'in_app'];
+const VALID_NOTIFICATION_CHANNELS = ['email', 'sms', 'push', 'in_app', 'whatsapp'];
+const VALID_LOCALIZATIONS = ['pk', 'sa', 'ae', 'none'];
+const VALID_LMS_INTEGRATIONS = ['canvas', 'moodle', 'none'];
+const VALID_DEPLOYMENT_TARGETS = ['single', 'multi'];
 
 /**
  * Validate odoo-specific config keys before setting.
@@ -101,6 +104,26 @@ function validateOdooConfigKey(keyPath, parsedValue, rawValue) {
   if (keyPath === 'odoo.scope_levels') {
     if (!Array.isArray(parsedValue) || parsedValue.length === 0) {
       return 'odoo.scope_levels must be a non-empty array';
+    }
+  }
+  if (keyPath === 'odoo.multi_company') {
+    if (typeof parsedValue !== 'boolean') {
+      return 'odoo.multi_company must be a boolean';
+    }
+  }
+  if (keyPath === 'odoo.localization') {
+    if (!VALID_LOCALIZATIONS.includes(String(parsedValue))) {
+      return `Invalid odoo.localization: "${parsedValue}". Must be one of: ${VALID_LOCALIZATIONS.join(', ')}`;
+    }
+  }
+  if (keyPath === 'odoo.canvas_integration') {
+    if (!VALID_LMS_INTEGRATIONS.includes(String(parsedValue))) {
+      return `Invalid odoo.canvas_integration: "${parsedValue}". Must be one of: ${VALID_LMS_INTEGRATIONS.join(', ')}`;
+    }
+  }
+  if (keyPath === 'odoo.deployment_target') {
+    if (!VALID_DEPLOYMENT_TARGETS.includes(String(parsedValue))) {
+      return `Invalid odoo.deployment_target: "${parsedValue}". Must be one of: ${VALID_DEPLOYMENT_TARGETS.join(', ')}`;
     }
   }
   if (keyPath === 'odoo.notification_channels') {

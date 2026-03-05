@@ -354,6 +354,144 @@ describe('config-get command', () => {
   });
 });
 
+// ─── odoo config extensions (CONF-03) ───────────────────────────────────────
+
+describe('odoo config extensions (CONF-03)', () => {
+  let tmpDir;
+
+  beforeEach(() => {
+    tmpDir = createTempProject();
+    runGsdTools('config-ensure-section', tmpDir);
+  });
+
+  afterEach(() => {
+    cleanup(tmpDir);
+  });
+
+  // ── odoo.multi_company (boolean) ──
+
+  test('odoo.multi_company accepts true', () => {
+    const result = runGsdTools('config-set odoo.multi_company true', tmpDir);
+    assert.ok(result.success, `Should accept true: ${result.error}`);
+    const config = readConfig(tmpDir);
+    assert.strictEqual(config.odoo.multi_company, true);
+  });
+
+  test('odoo.multi_company accepts false', () => {
+    const result = runGsdTools('config-set odoo.multi_company false', tmpDir);
+    assert.ok(result.success, `Should accept false: ${result.error}`);
+    const config = readConfig(tmpDir);
+    assert.strictEqual(config.odoo.multi_company, false);
+  });
+
+  test('odoo.multi_company rejects "yes"', () => {
+    const result = runGsdTools('config-set odoo.multi_company yes', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject "yes"');
+    assert.ok(result.error.includes('boolean'), `Error should mention boolean: ${result.error}`);
+  });
+
+  test('odoo.multi_company rejects 1', () => {
+    const result = runGsdTools('config-set odoo.multi_company 1', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject 1');
+  });
+
+  test('odoo.multi_company rejects "true-ish"', () => {
+    const result = runGsdTools('config-set odoo.multi_company true-ish', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject "true-ish"');
+  });
+
+  // ── odoo.localization (enum) ──
+
+  test('odoo.localization accepts "pk"', () => {
+    const result = runGsdTools('config-set odoo.localization pk', tmpDir);
+    assert.ok(result.success, `Should accept pk: ${result.error}`);
+    const config = readConfig(tmpDir);
+    assert.strictEqual(config.odoo.localization, 'pk');
+  });
+
+  test('odoo.localization accepts "sa"', () => {
+    const result = runGsdTools('config-set odoo.localization sa', tmpDir);
+    assert.ok(result.success, `Should accept sa: ${result.error}`);
+  });
+
+  test('odoo.localization accepts "ae"', () => {
+    const result = runGsdTools('config-set odoo.localization ae', tmpDir);
+    assert.ok(result.success, `Should accept ae: ${result.error}`);
+  });
+
+  test('odoo.localization accepts "none"', () => {
+    const result = runGsdTools('config-set odoo.localization none', tmpDir);
+    assert.ok(result.success, `Should accept none: ${result.error}`);
+  });
+
+  test('odoo.localization rejects "us"', () => {
+    const result = runGsdTools('config-set odoo.localization us', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject "us"');
+    assert.ok(result.error.includes('pk') || result.error.includes('localization'),
+      `Error should mention valid values: ${result.error}`);
+  });
+
+  // ── odoo.canvas_integration (enum) ──
+
+  test('odoo.canvas_integration accepts "canvas"', () => {
+    const result = runGsdTools('config-set odoo.canvas_integration canvas', tmpDir);
+    assert.ok(result.success, `Should accept canvas: ${result.error}`);
+  });
+
+  test('odoo.canvas_integration accepts "moodle"', () => {
+    const result = runGsdTools('config-set odoo.canvas_integration moodle', tmpDir);
+    assert.ok(result.success, `Should accept moodle: ${result.error}`);
+  });
+
+  test('odoo.canvas_integration accepts "none"', () => {
+    const result = runGsdTools('config-set odoo.canvas_integration none', tmpDir);
+    assert.ok(result.success, `Should accept none: ${result.error}`);
+  });
+
+  test('odoo.canvas_integration rejects "blackboard"', () => {
+    const result = runGsdTools('config-set odoo.canvas_integration blackboard', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject "blackboard"');
+  });
+
+  // ── odoo.deployment_target (enum) ──
+
+  test('odoo.deployment_target accepts "single"', () => {
+    const result = runGsdTools('config-set odoo.deployment_target single', tmpDir);
+    assert.ok(result.success, `Should accept single: ${result.error}`);
+  });
+
+  test('odoo.deployment_target accepts "multi"', () => {
+    const result = runGsdTools('config-set odoo.deployment_target multi', tmpDir);
+    assert.ok(result.success, `Should accept multi: ${result.error}`);
+  });
+
+  test('odoo.deployment_target rejects "cloud"', () => {
+    const result = runGsdTools('config-set odoo.deployment_target cloud', tmpDir);
+    assert.strictEqual(result.success, false, 'Should reject "cloud"');
+  });
+
+  // ── odoo.notification_channels includes whatsapp ──
+
+  test('odoo.notification_channels now accepts whatsapp', () => {
+    const result = runGsdTools(
+      ['config-set', 'odoo.notification_channels', '["email","whatsapp","sms"]'],
+      tmpDir
+    );
+    assert.ok(result.success, `Should accept whatsapp: ${result.error}`);
+    const config = readConfig(tmpDir);
+    assert.ok(config.odoo.notification_channels.includes('whatsapp'));
+  });
+
+  // ── odoo.existing_modules (free text) ──
+
+  test('odoo.existing_modules accepts any string', () => {
+    const result = runGsdTools('config-set odoo.existing_modules base,mail,account', tmpDir);
+    assert.ok(result.success, `Should accept free text: ${result.error}`);
+    const config = readConfig(tmpDir);
+    assert.strictEqual(config.odoo.existing_modules, 'base,mail,account');
+  });
+});
+
 // ─── odoo config block (CONF-01, CONF-02) ──────────────────────────────────
 
 describe('odoo config block', () => {
