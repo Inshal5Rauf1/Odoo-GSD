@@ -256,6 +256,82 @@ function statsRegistry(cwd) {
   };
 }
 
+// ─── Tiered Registry Injection (REG-08) ─────────────────────────────────────
+
+/**
+ * Return a filtered view of the model registry with three detail tiers:
+ * - Direct depends: full model data (all fields with metadata)
+ * - Transitive depends: field-list-only (model name + field names, no metadata)
+ * - Everything else: names-only (model name and module)
+ *
+ * Read-only: returns a new object, never writes to disk.
+ */
+function tieredRegistryInjection(cwd, moduleName) {
+  const { readStatusFile } = require('./module-status.cjs');
+  const registry = readRegistryFile(cwd);
+  const statusData = readStatusFile(cwd);
+  const mod = statusData.modules[moduleName];
+
+  if (!mod) {
+    return { models: {} };
+  }
+
+  const directDeps = new Set(mod.depends || []);
+
+  // Compute ALL transitive deps recursively (BFS through dep chains)
+  const transitiveDeps = new Set();
+  const queue = [];
+  for (const dep of directDeps) {
+    const depMod = statusData.modules[dep];
+    if (depMod && depMod.depends) {
+      for (const td of depMod.depends) {
+        if (!directDeps.has(td)) {
+          queue.push(td);
+        }
+      }
+    }
+  }
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (transitiveDeps.has(current) || directDeps.has(current)) {
+      continue;
+    }
+    transitiveDeps.add(current);
+    const currentMod = statusData.modules[current];
+    if (currentMod && currentMod.depends) {
+      for (const td of currentMod.depends) {
+        if (!directDeps.has(td) && !transitiveDeps.has(td)) {
+          queue.push(td);
+        }
+      }
+    }
+  }
+
+  const result = { models: {} };
+  for (const [modelName, model] of Object.entries(registry.models)) {
+    const modelModule = model.module;
+    if (directDeps.has(modelModule)) {
+      // Full model: all fields with metadata
+      result.models[modelName] = { ...model, fields: { ...model.fields } };
+    } else if (transitiveDeps.has(modelModule)) {
+      // Field-list-only: model name, module, field names (no metadata)
+      result.models[modelName] = {
+        name: model.name,
+        module: model.module,
+        fields: Object.fromEntries(
+          Object.keys(model.fields || {}).map(f => [f, { name: f }])
+        ),
+      };
+    } else {
+      // Names-only: just model name and module
+      result.models[modelName] = { name: model.name, module: model.module };
+    }
+  }
+
+  return result;
+}
+
 // ─── CLI Command Functions ───────────────────────────────────────────────────
 
 function cmdRegistryRead(cwd, raw) {
@@ -321,6 +397,8 @@ module.exports = {
   rollbackRegistry,
   validateRegistry,
   statsRegistry,
+  // Tiered injection (REG-08)
+  tieredRegistryInjection,
   // Constants
   EMPTY_REGISTRY,
 };
