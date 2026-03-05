@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-02-PLAN.md (Config Extension and Model Registry)
-last_updated: "2026-03-05T16:57:41.137Z"
-last_activity: 2026-03-05 -- Completed 01-03 (Module Status and Dependency Graph)
+stopped_at: Completed 02-01-PLAN.md (Tiered Registry Injection and Config Validation)
+last_updated: "2026-03-05T17:40:43.315Z"
+last_activity: 2026-03-05 -- Completed 02-01 (Tiered Registry Injection and Config Validation)
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 6
+  completed_plans: 4
   percent: 67
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-05)
 
 **Core value:** Cross-module coherence -- every generated Odoo module must be referentially consistent with all other modules
-**Current focus:** Phase 1: Fork Foundation and State Infrastructure
+**Current focus:** Phase 2: PRD Decomposition and ERP Init
 
 ## Current Position
 
-Phase: 1 of 5 (Fork Foundation and State Infrastructure)
-Plan: 3 of 3 in current phase
+Phase: 2 of 5 (PRD Decomposition and ERP Init)
+Plan: 1 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-05 -- Completed 01-03 (Module Status and Dependency Graph)
+Last activity: 2026-03-05 -- Completed 02-01 (Tiered Registry Injection and Config Validation)
 
 Progress: [███████░░░] 67%
 
@@ -52,6 +52,7 @@ Progress: [███████░░░] 67%
 *Updated after each plan completion*
 | Phase 1 P3 | 4min | 2 tasks | 5 files |
 | Phase 1 P2 | 5min | 2 tasks | 5 files |
+| Phase 02 P01 | 3min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,8 @@ Recent decisions affecting current work:
 - [Phase 1]: Tier grouping by dependency depth: 0=foundation, 1=core, 2=operations, 3+=communication
 - [Phase 1]: Registry uses direct function exports for unit testing (avoids process.exit)
 - [Phase 1]: Odoo config block opt-in, version stored as string 17.0/18.0
+- [Phase 2]: Recursive BFS for transitive deps (all reachable, not just depth 2)
+- [Phase 2]: whatsapp added to global VALID_NOTIFICATION_CHANNELS
 
 ### Pending Todos
 
@@ -82,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T16:53:27.676Z
-Stopped at: Completed 01-02-PLAN.md (Config Extension and Model Registry)
+Last session: 2026-03-05T17:39:21Z
+Stopped at: Completed 02-01-PLAN.md (Tiered Registry Injection and Config Validation)
 Resume file: None

@@ -24,7 +24,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CONF-01**: `bin/lib/config.js` extended with `odoo` config block schema (version, multi_company, localization, belt_install_path, default_depends, security_framework, scope_levels, notification_channels, canvas_integration, docker_image, addons_path, test_db)
 - [x] **CONF-02**: Odoo config validation rules enforced (version must be 17.0 or 18.0, scope_levels non-empty array, belt_install_path existence check, notification_channels from allowed set)
-- [ ] **CONF-03**: `new-erp` command collects Odoo-specific config via interactive questions and writes `odoo` block to config.json
+- [x] **CONF-03**: `new-erp` command collects Odoo-specific config via interactive questions and writes `odoo` block to config.json
 
 ### Model Registry
 
@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **REG-05**: Registry validation checks implemented (Many2one targets exist, no duplicate model names, required fields present)
 - [x] **REG-06**: Registry stats command returns model count, field count, cross-module reference count
 - [x] **REG-07**: CLI subcommands registered: `registry read`, `registry read-model`, `registry update`, `registry rollback`, `registry validate`, `registry stats`
-- [ ] **REG-08**: Tiered registry injection implemented (full models for direct depends, field-list-only for transitive depends, names-only for rest)
+- [x] **REG-08**: Tiered registry injection implemented (full models for direct depends, field-list-only for transitive depends, names-only for rest)
 
 ### Module Status
 
@@ -166,7 +166,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | FORK-10 | Phase 1 | Complete |
 | CONF-01 | Phase 1 | Complete |
 | CONF-02 | Phase 1 | Complete |
-| CONF-03 | Phase 2 | Pending |
+| CONF-03 | Phase 2 | Complete |
 | REG-01 | Phase 1 | Complete |
 | REG-02 | Phase 1 | Complete |
 | REG-03 | Phase 1 | Complete |
@@ -174,7 +174,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | REG-05 | Phase 1 | Complete |
 | REG-06 | Phase 1 | Complete |
 | REG-07 | Phase 1 | Complete |
-| REG-08 | Phase 2 | Pending |
+| REG-08 | Phase 2 | Complete |
 | STAT-01 | Phase 1 | Complete |
 | STAT-02 | Phase 1 | Complete |
 | STAT-03 | Phase 1 | Complete |
