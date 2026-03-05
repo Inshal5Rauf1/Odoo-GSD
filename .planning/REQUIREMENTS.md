@@ -54,13 +54,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### PRD Decomposition (new-erp)
 
-- [ ] **NWRP-01**: `/odoo-gsd:new-erp` command and workflow created
-- [ ] **NWRP-02**: Odoo-specific config questions asked at project init (version, multi_company, localization, module scope, notification channels, deployment target)
-- [ ] **NWRP-03**: 4 parallel research agents spawned on PRD (module boundary analysis, OCA registry check, dependency mapping, computation chain identification)
+- [x] **NWRP-01**: `/odoo-gsd:new-erp` command and workflow created
+- [x] **NWRP-02**: Odoo-specific config questions asked at project init (version, multi_company, localization, module scope, notification channels, deployment target)
+- [x] **NWRP-03**: 4 parallel research agents spawned on PRD (module boundary analysis, OCA registry check, dependency mapping, computation chain identification)
 - [ ] **NWRP-04**: Research outputs merged into module dependency graph with phased generation order
 - [ ] **NWRP-05**: Human reviews and approves module decomposition before roadmap generation
 - [ ] **NWRP-06**: ROADMAP.md generated with dependency tiers as phases, each module as a phase detail section
-- [ ] **NWRP-07**: New agents created: `odoo-erp-decomposer`, `odoo-module-researcher`
+- [x] **NWRP-07**: New agents created: `odoo-erp-decomposer`, `odoo-module-researcher`
 
 ### Module Discussion (discuss-module)
 
@@ -184,13 +184,13 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | DEPG-03 | Phase 1 | Complete |
 | DEPG-04 | Phase 1 | Complete |
 | DEPG-05 | Phase 1 | Complete |
-| NWRP-01 | Phase 2 | Pending |
-| NWRP-02 | Phase 2 | Pending |
-| NWRP-03 | Phase 2 | Pending |
+| NWRP-01 | Phase 2 | Complete |
+| NWRP-02 | Phase 2 | Complete |
+| NWRP-03 | Phase 2 | Complete |
 | NWRP-04 | Phase 2 | Pending |
 | NWRP-05 | Phase 2 | Pending |
 | NWRP-06 | Phase 2 | Pending |
-| NWRP-07 | Phase 2 | Pending |
+| NWRP-07 | Phase 2 | Complete |
 | DISC-01 | Phase 3 | Pending |
 | DISC-02 | Phase 3 | Pending |
 | DISC-03 | Phase 3 | Pending |

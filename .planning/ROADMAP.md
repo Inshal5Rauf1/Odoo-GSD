@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fork Foundation and State Infrastructure | 3/3 | Complete   | 2026-03-05 |
-| 2. PRD Decomposition and ERP Init | 1/3 | In Progress|  |
+| 2. PRD Decomposition and ERP Init | 2/3 | In Progress|  |
 | 3. Module Discussion | 0/1 | Not started | - |
 | 4. Spec Generation and Coherence | 0/2 | Not started | - |
 | 5. Belt Integration and Generation Pipeline | 0/3 | Not started | - |
