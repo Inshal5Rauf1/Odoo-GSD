@@ -61,10 +61,12 @@ Plans:
   1. Running `/odoo-gsd:discuss-module {module}` detects module type and loads type-specific question templates (fee, exam, student, etc.)
   2. Q&A session output is written to `.planning/modules/{module}/CONTEXT.md` with structured answers
   3. The `odoo-module-questioner` and `researcher` agents are Odoo-specialized and produce domain-relevant questions and research
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — Wave 0 test scaffold and module-questions.json with 10 type templates (9 types + generic)
+- [ ] 03-02-PLAN.md — Questioner agent creation and researcher agent enhancement with per-domain Odoo knowledge
+- [ ] 03-03-PLAN.md — discuss-module command and workflow wiring type detection, template loading, and agent spawning
 
 ### Phase 4: Spec Generation and Coherence
 **Goal**: User can generate a complete spec.json for any module from its CONTEXT.md and registry context, have it validated for cross-module coherence, review the results, and approve the spec before generation proceeds
@@ -108,6 +110,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 |-------|----------------|--------|-----------|
 | 1. Fork Foundation and State Infrastructure | 3/3 | Complete   | 2026-03-05 |
 | 2. PRD Decomposition and ERP Init | 2/3 | In Progress|  |
-| 3. Module Discussion | 0/1 | Not started | - |
+| 3. Module Discussion | 0/3 | Not started | - |
 | 4. Spec Generation and Coherence | 0/2 | Not started | - |
 | 5. Belt Integration and Generation Pipeline | 0/3 | Not started | - |
