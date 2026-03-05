@@ -140,6 +140,7 @@ const commands = require('./lib/commands.cjs');
 const init = require('./lib/init.cjs');
 const frontmatter = require('./lib/frontmatter.cjs');
 const moduleStatus = require('./lib/module-status.cjs');
+const depGraph = require('./lib/dependency-graph.cjs');
 
 // ─── CLI Router ───────────────────────────────────────────────────────────────
 
@@ -582,6 +583,22 @@ async function main() {
         limit: limitIdx !== -1 ? parseInt(args[limitIdx + 1], 10) : 10,
         freshness: freshnessIdx !== -1 ? args[freshnessIdx + 1] : null,
       }, raw);
+      break;
+    }
+
+    case 'dep-graph': {
+      const subcommand = args[1];
+      if (subcommand === 'build') {
+        depGraph.cmdDepGraphBuild(cwd, raw);
+      } else if (subcommand === 'order') {
+        depGraph.cmdDepGraphOrder(cwd, raw);
+      } else if (subcommand === 'tiers') {
+        depGraph.cmdDepGraphTiers(cwd, raw);
+      } else if (subcommand === 'can-generate') {
+        depGraph.cmdDepGraphCanGenerate(cwd, args[2], raw);
+      } else {
+        error('Unknown dep-graph subcommand. Available: build, order, tiers, can-generate');
+      }
       break;
     }
 
