@@ -9,16 +9,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Fork Foundation
 
-- [ ] **FORK-01**: All 32 command files renamed from `/gsd:` to `/odoo-gsd:` prefix with zero remaining `/gsd:` references
-- [ ] **FORK-02**: All workflow files updated to reference `odoo-gsd` commands instead of `gsd` commands
-- [ ] **FORK-03**: All agent files updated to reference `odoo-gsd` paths and commands
-- [ ] **FORK-04**: 233+ hardcoded path references to `get-shit-done` renamed to `odoo-gsd` across all files
-- [ ] **FORK-05**: `bin/install.js` rewritten for Claude Code only (remove OpenCode, Gemini, Codex runtime support)
-- [ ] **FORK-06**: `bin/install.js` checks for odoo-gen at `~/.claude/odoo-gen/` (warn if missing, offer instructions)
-- [ ] **FORK-07**: `bin/install.js` checks for Python 3.8+ (required by odoo-gen-utils)
-- [ ] **FORK-08**: `CLAUDE.md` rewritten as Odoo ERP orchestrator context document with command reference, architecture description, state file locations, and rules
-- [ ] **FORK-09**: `package.json` renamed to `odoo-gsd` with updated description and repository URL
-- [ ] **FORK-10**: Verification grep confirms zero remaining `get-shit-done` or `/gsd:` references in codebase
+- [x] **FORK-01**: All 32 command files renamed from `/gsd:` to `/odoo-gsd:` prefix with zero remaining `/gsd:` references
+- [x] **FORK-02**: All workflow files updated to reference `odoo-gsd` commands instead of `gsd` commands
+- [x] **FORK-03**: All agent files updated to reference `odoo-gsd` paths and commands
+- [x] **FORK-04**: 233+ hardcoded path references to `get-shit-done` renamed to `odoo-gsd` across all files
+- [x] **FORK-05**: `bin/install.js` rewritten for Claude Code only (remove OpenCode, Gemini, Codex runtime support)
+- [x] **FORK-06**: `bin/install.js` checks for odoo-gen at `~/.claude/odoo-gen/` (warn if missing, offer instructions)
+- [x] **FORK-07**: `bin/install.js` checks for Python 3.8+ (required by odoo-gen-utils)
+- [x] **FORK-08**: `CLAUDE.md` rewritten as Odoo ERP orchestrator context document with command reference, architecture description, state file locations, and rules
+- [x] **FORK-09**: `package.json` renamed to `odoo-gsd` with updated description and repository URL
+- [x] **FORK-10**: Verification grep confirms zero remaining `get-shit-done` or `/gsd:` references in codebase
 
 ### Configuration
 
@@ -111,7 +111,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
 - [ ] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
 - [ ] **TEST-04**: `tests/belt-integration.test.js` created covering spec.json formatting, registry injection, manifest parsing, registry update from manifest
-- [ ] **TEST-05**: Existing GSD tests updated to pass with renamed command prefix and new config schema
+- [x] **TEST-05**: Existing GSD tests updated to pass with renamed command prefix and new config schema
 - [ ] **TEST-06**: 80%+ test coverage across new code (registry, module-status, coherence, belt-integration)
 
 ## v2 Requirements
@@ -154,16 +154,16 @@ Deferred to future milestone. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FORK-01 | Phase 1 | Pending |
-| FORK-02 | Phase 1 | Pending |
-| FORK-03 | Phase 1 | Pending |
-| FORK-04 | Phase 1 | Pending |
-| FORK-05 | Phase 1 | Pending |
-| FORK-06 | Phase 1 | Pending |
-| FORK-07 | Phase 1 | Pending |
-| FORK-08 | Phase 1 | Pending |
-| FORK-09 | Phase 1 | Pending |
-| FORK-10 | Phase 1 | Pending |
+| FORK-01 | Phase 1 | Complete |
+| FORK-02 | Phase 1 | Complete |
+| FORK-03 | Phase 1 | Complete |
+| FORK-04 | Phase 1 | Complete |
+| FORK-05 | Phase 1 | Complete |
+| FORK-06 | Phase 1 | Complete |
+| FORK-07 | Phase 1 | Complete |
+| FORK-08 | Phase 1 | Complete |
+| FORK-09 | Phase 1 | Complete |
+| FORK-10 | Phase 1 | Complete |
 | CONF-01 | Phase 1 | Pending |
 | CONF-02 | Phase 1 | Pending |
 | CONF-03 | Phase 2 | Pending |
@@ -223,7 +223,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | TEST-02 | Phase 1 | Pending |
 | TEST-03 | Phase 4 | Pending |
 | TEST-04 | Phase 5 | Pending |
-| TEST-05 | Phase 1 | Pending |
+| TEST-05 | Phase 1 | Complete |
 | TEST-06 | Phase 5 | Pending |
 
 **Coverage:**
