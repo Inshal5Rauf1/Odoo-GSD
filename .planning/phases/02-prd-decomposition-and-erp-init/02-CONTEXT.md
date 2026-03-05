@@ -48,14 +48,14 @@ Phase 2 creates the `/odoo-gsd:new-erp` command and workflow that:
 
 **Locked: 2 dedicated agent files + 2 inline Task() prompts**
 
-**Agent 1: Module Boundary Analyzer** (`agents/odoo-erp-decomposer.md`)
+**Agent 1: Module Boundary Analyzer** (`agents/odoo-gsd-erp-decomposer.md`)
 - Input: PRD text + existing_modules from config
 - Job: Identify functional domains, propose module names (uni_{domain}), list models, note base Odoo depends
 - Output: `.planning/research/module-boundaries.json`
 - Format: `{ "modules": [{ "name", "description", "models", "base_depends", "estimated_complexity" }] }`
 - Dedicated agent file (reusable — can re-invoke for re-decomposition)
 
-**Agent 2: OCA Registry Checker** (`agents/odoo-module-researcher.md`)
+**Agent 2: OCA Registry Checker** (`agents/odoo-gsd-module-researcher.md`)
 - Input: PRD text + existing_modules from config
 - Job: For each domain, check if OCA/standard Odoo has existing module. Recommend build/extend/skip.
 - Output: `.planning/research/oca-analysis.json`
