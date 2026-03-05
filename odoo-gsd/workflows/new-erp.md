@@ -252,9 +252,136 @@ If any file is missing or contains invalid JSON, report which agent failed and o
 
 ---
 
-<!-- Stage C: Merge, Approval, and ROADMAP Generation -- implemented in next plan iteration -->
-<!-- This workflow is not yet complete. Stage C will:
-     1. Merge all 4 agent outputs into decomposition.json
-     2. Present structured decomposition to human for approval
-     3. Generate ROADMAP.md with modules as phases
-     See Plan 02-03 for implementation details. -->
+## Stage C: Merge, Human Approval, and ROADMAP Generation
+
+Merge the 4 agent outputs into a unified decomposition, present it for human approval, initialize modules, and generate ROADMAP.md.
+
+**Library:** `$HOME/.claude/odoo-gsd/bin/lib/decomposition.cjs` provides `mergeDecomposition`, `formatDecompositionTable`, `generateRoadmapMarkdown`.
+
+### Step C.1: Merge agent outputs
+
+Run the 5-step merge to combine all 4 agent JSON files into `decomposition.json`:
+
+```bash
+node -e "
+  const { mergeDecomposition } = require('$HOME/.claude/odoo-gsd/bin/lib/decomposition.cjs');
+  const path = require('path');
+  const researchDir = path.join(process.cwd(), '.planning/research');
+  const result = mergeDecomposition(researchDir, process.cwd());
+  console.log('Merged ' + result.modules.length + ' modules into decomposition.json');
+"
+```
+
+The 5-step merge process:
+1. Read `module-boundaries.json` as base module list
+2. Cross-reference with `oca-analysis.json` (annotate build_new/extend/skip)
+3. Extract custom depends from `dependency-map.json`, run topoSort + computeTiers for tier assignment
+4. Attach computation chains from `computation-chains.json` by step prefix matching
+5. Generate warnings (circular risks, same-tier high-dependency, unknown complexity)
+
+Result is written to `.planning/research/decomposition.json`.
+
+### Step C.2: Present decomposition to human
+
+Format the decomposition using the locked structured text format:
+
+```bash
+node -e "
+  const { formatDecompositionTable } = require('$HOME/.claude/odoo-gsd/bin/lib/decomposition.cjs');
+  const decomp = JSON.parse(require('fs').readFileSync('.planning/research/decomposition.json', 'utf8'));
+  console.log(formatDecompositionTable(decomp));
+"
+```
+
+This produces:
+```
+ERP MODULE DECOMPOSITION -- {N} modules across {M} tiers
+
+TIER 1: Foundation (generate first)
+  | Module      | Models   | Build     | Depends             |
+  ...
+
+COMPUTATION CHAINS (cross-module):
+  1. chain_name: step1 -> step2 -> step3
+
+WARNINGS:
+  - circular risks, ordering issues
+
+Approve this decomposition? (yes / modify / regenerate)
+```
+
+### Step C.3: Handle human response
+
+Present the formatted table to the human and ask for approval.
+
+- **"yes" / "approve"**: Proceed to Step C.4
+- **"modify"**: Ask what to change, apply changes to `.planning/research/decomposition.json`, re-run Step C.2 to re-present
+- **"regenerate"**: Go back to Stage B (re-run all 4 agents)
+
+Loop on "modify" until the human approves or chooses to regenerate.
+
+### Step C.4: Initialize modules (on approval)
+
+For each module in the approved decomposition (in `generation_order`):
+
+```bash
+node -e "
+  const decomp = JSON.parse(require('fs').readFileSync('.planning/research/decomposition.json', 'utf8'));
+  const modules = decomp.modules;
+  const order = decomp.generation_order;
+  const moduleMap = new Map(modules.map(m => [m.name, m]));
+  for (const name of order) {
+    const mod = moduleMap.get(name);
+    if (!mod) continue;
+    const allDeps = [...mod.base_depends, ...mod.custom_depends];
+    console.log('INIT: ' + name + ' tier=' + mod.tier + ' depends=' + JSON.stringify(allDeps));
+  }
+"
+```
+
+Then for each module:
+
+```bash
+node "$HOME/.claude/odoo-gsd/bin/odoo-gsd-tools.cjs" module-status init {module_name} {tier} '{depends_json}' --cwd "$(pwd)"
+```
+
+This creates `module_status.json` entries and artifact directories in the TARGET project.
+
+### Step C.5: Generate ROADMAP.md
+
+Generate the flat ROADMAP.md in the TARGET project's `.planning/` directory:
+
+```bash
+node -e "
+  const { generateRoadmapMarkdown } = require('$HOME/.claude/odoo-gsd/bin/lib/decomposition.cjs');
+  const fs = require('fs');
+  const decomp = JSON.parse(fs.readFileSync('.planning/research/decomposition.json', 'utf8'));
+  const md = generateRoadmapMarkdown(decomp);
+  const header = '# ERP Module Roadmap\n\nGenerated: ' + new Date().toISOString().split('T')[0] + '\n\n';
+  fs.writeFileSync('.planning/ROADMAP.md', header + md);
+  console.log('ROADMAP.md written to .planning/ROADMAP.md');
+"
+```
+
+**IMPORTANT:** This writes to the TARGET project's `.planning/ROADMAP.md`, NOT the odoo-gsd tool repo.
+
+The ROADMAP.md uses the flat format:
+```markdown
+### Phase 1: uni_core
+- Tier: 1 (Foundation)
+- Models: uni.institution, uni.campus, uni.department, uni.program
+- Depends: base, mail
+- Build: NEW
+- Status: not_started
+```
+
+### Step C.6: Summary
+
+Print completion summary:
+
+```
+ERP project initialized with {N} modules across {M} tiers.
+Next: Run `/odoo-gsd:discuss-module {first_module}` to start module design.
+```
+
+Where `{first_module}` is `generation_order[0]` from the decomposition.
