@@ -227,10 +227,10 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | TEST-06 | Phase 5 | Pending |
 
 **Coverage:**
-- v1 requirements: 66 total
-- Mapped to phases: 66
+- v1 requirements: 71 total
+- Mapped to phases: 71
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-05*
-*Last updated: 2026-03-05 after initial definition*
+*Last updated: 2026-03-05 after roadmap creation*
