@@ -139,6 +139,7 @@ const milestone = require('./lib/milestone.cjs');
 const commands = require('./lib/commands.cjs');
 const init = require('./lib/init.cjs');
 const frontmatter = require('./lib/frontmatter.cjs');
+const moduleStatus = require('./lib/module-status.cjs');
 
 // ─── CLI Router ───────────────────────────────────────────────────────────────
 
@@ -581,6 +582,24 @@ async function main() {
         limit: limitIdx !== -1 ? parseInt(args[limitIdx + 1], 10) : 10,
         freshness: freshnessIdx !== -1 ? args[freshnessIdx + 1] : null,
       }, raw);
+      break;
+    }
+
+    case 'module-status': {
+      const subcommand = args[1];
+      if (subcommand === 'read') {
+        moduleStatus.cmdModuleStatusRead(cwd, raw);
+      } else if (subcommand === 'get') {
+        moduleStatus.cmdModuleStatusGet(cwd, args[2], raw);
+      } else if (subcommand === 'init') {
+        moduleStatus.cmdModuleStatusInit(cwd, args[2], args[3], args[4], raw);
+      } else if (subcommand === 'transition') {
+        moduleStatus.cmdModuleStatusTransition(cwd, args[2], args[3], raw);
+      } else if (subcommand === 'tiers') {
+        moduleStatus.cmdTierStatus(cwd, raw);
+      } else {
+        error('Unknown module-status subcommand. Available: read, get, init, transition, tiers');
+      }
       break;
     }
 
