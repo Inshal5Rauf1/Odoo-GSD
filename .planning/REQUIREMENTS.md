@@ -39,18 +39,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Module Status
 
-- [ ] **STAT-01**: `module_status.json` state file created with per-module status and tier structure
-- [ ] **STAT-02**: Module status transitions enforced (planned -> spec_approved -> generated -> checked -> shipped) with invalid transition rejection
-- [ ] **STAT-03**: Tier status computed from constituent module statuses (complete when all modules shipped)
-- [ ] **STAT-04**: Per-module artifact directory created at `.planning/modules/{module_name}/` with CONTEXT.md, spec.json, coherence-report.json, generation-manifest.json, check-report.json slots
+- [x] **STAT-01**: `module_status.json` state file created with per-module status and tier structure
+- [x] **STAT-02**: Module status transitions enforced (planned -> spec_approved -> generated -> checked -> shipped) with invalid transition rejection
+- [x] **STAT-03**: Tier status computed from constituent module statuses (complete when all modules shipped)
+- [x] **STAT-04**: Per-module artifact directory created at `.planning/modules/{module_name}/` with CONTEXT.md, spec.json, coherence-report.json, generation-manifest.json, check-report.json slots
 
 ### Dependency Graph
 
-- [ ] **DEPG-01**: Module dependency graph constructed from module manifests (depends field)
-- [ ] **DEPG-02**: Topological sort implemented to determine generation order
-- [ ] **DEPG-03**: Circular dependency detection with clear error reporting
-- [ ] **DEPG-04**: Tier grouping implemented (foundation -> core -> operations -> communication) based on dependency depth
-- [ ] **DEPG-05**: Generation blocked if a module's dependencies have not reached "generated" status
+- [x] **DEPG-01**: Module dependency graph constructed from module manifests (depends field)
+- [x] **DEPG-02**: Topological sort implemented to determine generation order
+- [x] **DEPG-03**: Circular dependency detection with clear error reporting
+- [x] **DEPG-04**: Tier grouping implemented (foundation -> core -> operations -> communication) based on dependency depth
+- [x] **DEPG-05**: Generation blocked if a module's dependencies have not reached "generated" status
 
 ### PRD Decomposition (new-erp)
 
@@ -108,7 +108,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Testing
 
 - [ ] **TEST-01**: `tests/registry.test.js` created covering registry CRUD, atomic updates, rollback, cross-module validation, duplicate detection
-- [ ] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
+- [x] **TEST-02**: `tests/module-status.test.js` created covering status transitions, invalid transitions, tier completion
 - [ ] **TEST-03**: `tests/coherence.test.js` created covering Many2one target validation, computation chain integrity, spec coverage diffing
 - [ ] **TEST-04**: `tests/belt-integration.test.js` created covering spec.json formatting, registry injection, manifest parsing, registry update from manifest
 - [x] **TEST-05**: Existing GSD tests updated to pass with renamed command prefix and new config schema
@@ -175,15 +175,15 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | REG-06 | Phase 1 | Pending |
 | REG-07 | Phase 1 | Pending |
 | REG-08 | Phase 2 | Pending |
-| STAT-01 | Phase 1 | Pending |
-| STAT-02 | Phase 1 | Pending |
-| STAT-03 | Phase 1 | Pending |
-| STAT-04 | Phase 1 | Pending |
-| DEPG-01 | Phase 1 | Pending |
-| DEPG-02 | Phase 1 | Pending |
-| DEPG-03 | Phase 1 | Pending |
-| DEPG-04 | Phase 1 | Pending |
-| DEPG-05 | Phase 1 | Pending |
+| STAT-01 | Phase 1 | Complete |
+| STAT-02 | Phase 1 | Complete |
+| STAT-03 | Phase 1 | Complete |
+| STAT-04 | Phase 1 | Complete |
+| DEPG-01 | Phase 1 | Complete |
+| DEPG-02 | Phase 1 | Complete |
+| DEPG-03 | Phase 1 | Complete |
+| DEPG-04 | Phase 1 | Complete |
+| DEPG-05 | Phase 1 | Complete |
 | NWRP-01 | Phase 2 | Pending |
 | NWRP-02 | Phase 2 | Pending |
 | NWRP-03 | Phase 2 | Pending |
@@ -220,7 +220,7 @@ Deferred to future milestone. Tracked but not in current roadmap.
 | PROG-02 | Phase 5 | Pending |
 | PROG-03 | Phase 5 | Pending |
 | TEST-01 | Phase 1 | Pending |
-| TEST-02 | Phase 1 | Pending |
+| TEST-02 | Phase 1 | Complete |
 | TEST-03 | Phase 4 | Pending |
 | TEST-04 | Phase 5 | Pending |
 | TEST-05 | Phase 1 | Complete |
