@@ -170,9 +170,11 @@ TIERED REGISTRY (for _available_models):
 ${TIERED_REGISTRY_JSON}
 ---
 
-Follow your agent instructions to generate a complete spec.json with all 12 sections
+Follow your agent instructions to generate a complete spec.json conforming to odoo-gen's
+ModuleSpec schema. Include all metadata fields (module_name, module_title, odoo_version, version,
+summary, author, website, license, category, application, depends) and all 11 content sections
 (models, business_rules, computation_chains, workflow, view_hints, reports, notifications,
-cron_jobs, security, portal, api_endpoints, _available_models) and write it to:
+cron_jobs, security, portal, controllers). Do NOT include _available_models. Write to:
 .planning/modules/${MODULE}/spec.json",
   subagent_type="odoo-gsd-spec-generator",
   description="Spec generation: ${MODULE}"
@@ -186,7 +188,7 @@ After agent completes, validate the produced spec.json:
 node -e "
   const fs = require('fs');
   const spec = JSON.parse(fs.readFileSync('.planning/modules/${MODULE}/spec.json', 'utf-8'));
-  const required = ['models','business_rules','computation_chains','workflow','view_hints','reports','notifications','cron_jobs','security','portal','api_endpoints','_available_models'];
+  const required = ['module_name','module_title','odoo_version','depends','models','business_rules','computation_chains','workflow','view_hints','reports','notifications','cron_jobs','security','portal','controllers'];
   const missing = required.filter(k => !(k in spec));
   if (missing.length > 0) { console.error('Missing keys:', missing.join(', ')); process.exit(1); }
   console.log('Valid spec.json with', Object.keys(spec).length, 'top-level keys');
