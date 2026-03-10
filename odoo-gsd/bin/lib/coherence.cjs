@@ -152,8 +152,8 @@ function checkComputedDepends(spec, registry) {
 }
 
 /**
- * Check that security groups referenced in access_rules and record_rules
- * are defined in spec.security.groups or are built-in Odoo groups.
+ * Check that security ACL dict keys match the roles array,
+ * and defaults keys match the roles array.
  */
 function checkSecurityGroups(spec, registry) {
   const violations = [];
@@ -163,36 +163,40 @@ function checkSecurityGroups(spec, registry) {
     return { check: 'security_groups', status: 'pass', violations: [] };
   }
 
-  // Build set of defined group full_ids
-  const definedGroups = new Set(
-    (security.groups || []).map(g => g.full_id || g.name)
-  );
+  // Build set of defined roles
+  const definedRoles = new Set(security.roles || []);
 
-  // Collect all group references from access_rules
-  const groupRefs = new Set();
-  for (const rule of (security.access_rules || [])) {
-    if (rule.group) {
-      groupRefs.add(rule.group);
+  // Check that every ACL key exists in roles
+  for (const aclRole of Object.keys(security.acl || {})) {
+    if (!definedRoles.has(aclRole)) {
+      violations.push({
+        role: aclRole,
+        location: 'acl',
+        reason: 'ACL entry references role not defined in security.roles',
+      });
     }
   }
 
-  // Collect from record_rules
-  for (const rule of (security.record_rules || [])) {
-    for (const group of (rule.groups || [])) {
-      groupRefs.add(group);
+  // Check that every defaults key exists in roles
+  for (const defaultRole of Object.keys(security.defaults || {})) {
+    if (!definedRoles.has(defaultRole)) {
+      violations.push({
+        role: defaultRole,
+        location: 'defaults',
+        reason: 'defaults entry references role not defined in security.roles',
+      });
     }
   }
 
-  // Check each referenced group
-  for (const groupRef of groupRefs) {
-    // Skip built-in Odoo groups (base.group_*)
-    if (BASE_GROUP_PREFIXES.some(prefix => groupRef.startsWith(prefix))) continue;
-    if (definedGroups.has(groupRef)) continue;
-
-    violations.push({
-      group: groupRef,
-      reason: 'group not defined in spec security.groups',
-    });
+  // Check that every role has an ACL entry
+  for (const role of definedRoles) {
+    if (!security.acl || !(role in security.acl)) {
+      violations.push({
+        role,
+        location: 'roles',
+        reason: 'role defined but has no ACL entry',
+      });
+    }
   }
 
   return {
