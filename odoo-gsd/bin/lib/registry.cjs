@@ -332,6 +332,78 @@ function tieredRegistryInjection(cwd, moduleName) {
   return result;
 }
 
+// ─── Spec-to-Registry Conversion (BELT-04) ──────────────────────────────────
+
+/**
+ * Convert a spec.json object (models as array, fields as array) to the
+ * registry manifest format (models as object, fields as object).
+ *
+ * Spec format:
+ *   { module_name, models: [{ name, fields: [{ name, type, ... }] }] }
+ *
+ * Manifest format:
+ *   { module, models: { "model.name": { name, module, fields: { field_name: {...} } } } }
+ */
+function specToManifest(spec) {
+  const moduleName = spec.module_name || 'unknown';
+  const models = {};
+
+  for (const model of (spec.models || [])) {
+    const modelName = model.name;
+    if (!modelName) continue;
+
+    const fields = {};
+    for (const field of (model.fields || [])) {
+      if (!field.name) continue;
+      fields[field.name] = { ...field };
+    }
+
+    models[modelName] = {
+      name: modelName,
+      module: moduleName,
+      description: model.description || '',
+      fields,
+      _inherit: model._inherit || [],
+    };
+  }
+
+  return { module: moduleName, models };
+}
+
+/**
+ * Update registry directly from a spec.json object.
+ * Converts spec format to manifest format, then merges into registry.
+ * Uses atomic write. Returns the new registry state.
+ */
+function updateFromSpec(cwd, spec) {
+  const manifest = specToManifest(spec);
+  const registry = readRegistryFile(cwd);
+  const moduleName = manifest.module || 'unknown';
+  const manifestModels = manifest.models || {};
+
+  const newModels = { ...registry.models };
+  for (const [key, model] of Object.entries(manifestModels)) {
+    newModels[key] = { ...model };
+  }
+
+  const modules = registry._meta.modules_contributing.includes(moduleName)
+    ? [...registry._meta.modules_contributing]
+    : [...registry._meta.modules_contributing, moduleName];
+
+  const newRegistry = {
+    _meta: {
+      ...registry._meta,
+      version: registry._meta.version + 1,
+      last_updated: new Date().toISOString(),
+      modules_contributing: modules,
+    },
+    models: newModels,
+  };
+
+  atomicWriteJSON(registryPath(cwd), newRegistry);
+  return newRegistry;
+}
+
 // ─── CLI Command Functions ───────────────────────────────────────────────────
 
 function cmdRegistryRead(cwd, raw) {
@@ -399,6 +471,9 @@ module.exports = {
   statsRegistry,
   // Tiered injection (REG-08)
   tieredRegistryInjection,
+  // Spec-to-Registry conversion (BELT-04)
+  specToManifest,
+  updateFromSpec,
   // Constants
   EMPTY_REGISTRY,
 };
