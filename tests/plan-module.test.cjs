@@ -173,6 +173,10 @@ describe('PLAN-SCHEMA: spec.json 12-section coverage', () => {
   const combined = workflowContent + '\n' + specGenContent;
 
   const SPEC_SECTIONS = [
+    'module_name',
+    'module_title',
+    'odoo_version',
+    'depends',
     'models',
     'business_rules',
     'computation_chains',
@@ -183,8 +187,7 @@ describe('PLAN-SCHEMA: spec.json 12-section coverage', () => {
     'cron_jobs',
     'security',
     'portal',
-    'api_endpoints',
-    '_available_models',
+    'controllers',
   ];
 
   for (const section of SPEC_SECTIONS) {

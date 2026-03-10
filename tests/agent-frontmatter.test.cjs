@@ -211,12 +211,13 @@ describe('SPEC-GEN: spec generator agent', () => {
     assert.ok(toolsMatch[1].includes('Write'), 'spec generator must have Write tool (produces spec.json)');
   });
 
-  test('instructions mention all 12 spec.json sections plus _available_models', () => {
+  test('instructions mention all ModuleSpec metadata and content sections', () => {
     const content = fs.readFileSync(SPEC_GEN_FILE, 'utf-8');
     const requiredSections = [
+      'module_name', 'module_title', 'odoo_version', 'depends',
       'models', 'business_rules', 'computation_chains', 'workflow',
       'view_hints', 'reports', 'notifications', 'cron_jobs',
-      'security', 'portal', 'api_endpoints', '_available_models'
+      'security', 'portal', 'controllers'
     ];
     for (const section of requiredSections) {
       assert.ok(
