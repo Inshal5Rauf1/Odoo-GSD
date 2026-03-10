@@ -266,43 +266,67 @@ describe('checkComputedDepends', () => {
 // ─── checkSecurityGroups ────────────────────────────────────────────────────
 
 describe('checkSecurityGroups', () => {
-  test('passes when groups in access_rules are defined in spec security.groups', () => {
+  test('passes when acl and defaults keys match defined roles', () => {
     const spec = makeSpec(
       [{ name: 'uni.fee', fields: [] }],
       {
-        groups: [{ name: 'group_fee_manager', full_id: 'uni_fees.group_fee_manager' }],
-        access_rules: [{ model: 'uni.fee', group: 'uni_fees.group_fee_manager', perm_read: true }],
+        roles: ['manager', 'user'],
+        acl: {
+          manager: { create: true, read: true, write: true, unlink: true },
+          user: { create: false, read: true, write: false, unlink: false },
+        },
+        defaults: { manager: 'full', user: 'read' },
       }
     );
     const result = checkSecurityGroups(spec, makeRegistry());
     assert.strictEqual(result.status, 'pass');
   });
 
-  test('fails when group in access_rules is undefined', () => {
+  test('fails when acl key references undefined role', () => {
     const spec = makeSpec(
       [{ name: 'uni.fee', fields: [] }],
       {
-        groups: [],
-        access_rules: [{ model: 'uni.fee', group: 'uni_fees.group_unknown', perm_read: true }],
+        roles: ['manager'],
+        acl: {
+          manager: { create: true, read: true, write: true, unlink: true },
+          unknown_role: { create: false, read: true, write: false, unlink: false },
+        },
       }
     );
     const result = checkSecurityGroups(spec, makeRegistry());
     assert.strictEqual(result.status, 'fail');
     assert.strictEqual(result.violations.length, 1);
-    assert.strictEqual(result.violations[0].group, 'uni_fees.group_unknown');
+    assert.strictEqual(result.violations[0].role, 'unknown_role');
+    assert.strictEqual(result.violations[0].location, 'acl');
   });
 
-  test('fails when group in record_rules is undefined', () => {
+  test('fails when defaults key references undefined role', () => {
     const spec = makeSpec(
       [{ name: 'uni.fee', fields: [] }],
       {
-        groups: [],
-        record_rules: [{ model: 'uni.fee', groups: ['uni_fees.group_unknown'], domain: '[]' }],
+        roles: ['manager'],
+        acl: { manager: { create: true, read: true, write: true, unlink: true } },
+        defaults: { manager: 'full', unknown_role: 'read' },
       }
     );
     const result = checkSecurityGroups(spec, makeRegistry());
     assert.strictEqual(result.status, 'fail');
-    assert.strictEqual(result.violations[0].group, 'uni_fees.group_unknown');
+    assert.strictEqual(result.violations[0].role, 'unknown_role');
+    assert.strictEqual(result.violations[0].location, 'defaults');
+  });
+
+  test('fails when role has no acl entry', () => {
+    const spec = makeSpec(
+      [{ name: 'uni.fee', fields: [] }],
+      {
+        roles: ['manager', 'orphan_role'],
+        acl: { manager: { create: true, read: true, write: true, unlink: true } },
+      }
+    );
+    const result = checkSecurityGroups(spec, makeRegistry());
+    assert.strictEqual(result.status, 'fail');
+    assert.strictEqual(result.violations[0].role, 'orphan_role');
+    assert.strictEqual(result.violations[0].location, 'roles');
   });
 
   test('passes when no security section in spec', () => {
@@ -311,13 +335,10 @@ describe('checkSecurityGroups', () => {
     assert.strictEqual(result.status, 'pass');
   });
 
-  test('passes for base.group_* groups (Odoo built-in)', () => {
+  test('passes with empty roles and empty acl', () => {
     const spec = makeSpec(
       [{ name: 'uni.fee', fields: [] }],
-      {
-        groups: [],
-        access_rules: [{ model: 'uni.fee', group: 'base.group_user', perm_read: true }],
-      }
+      { roles: [], acl: {}, defaults: {} }
     );
     const result = checkSecurityGroups(spec, makeRegistry());
     assert.strictEqual(result.status, 'pass');
