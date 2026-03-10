@@ -453,3 +453,193 @@ describe('registry stats', () => {
     assert.strictEqual(result.version, 0);
   });
 });
+
+// ─── Spec-to-Manifest Conversion Tests (BELT-04) ────────────────────────────
+
+describe('registry specToManifest', () => {
+  test('converts spec models array to manifest models object', () => {
+    const registry = require(registryPath);
+    const spec = {
+      module_name: 'uni_fee',
+      models: [
+        {
+          name: 'uni_fee.fee_structure',
+          description: 'Fee structure',
+          fields: [
+            { name: 'name', type: 'Char', string: 'Name', required: true },
+            { name: 'amount', type: 'Monetary', string: 'Amount' },
+          ],
+        },
+        {
+          name: 'uni_fee.fee_payment',
+          description: 'Fee payment',
+          fields: [
+            { name: 'student_id', type: 'Many2one', string: 'Student', comodel_name: 'res.partner' },
+          ],
+        },
+      ],
+    };
+
+    const manifest = registry.specToManifest(spec);
+    assert.strictEqual(manifest.module, 'uni_fee');
+    assert.ok(manifest.models['uni_fee.fee_structure']);
+    assert.ok(manifest.models['uni_fee.fee_payment']);
+    assert.strictEqual(manifest.models['uni_fee.fee_structure'].module, 'uni_fee');
+    assert.strictEqual(manifest.models['uni_fee.fee_structure'].fields.name.type, 'Char');
+    assert.strictEqual(manifest.models['uni_fee.fee_payment'].fields.student_id.comodel_name, 'res.partner');
+  });
+
+  test('handles empty models array', () => {
+    const registry = require(registryPath);
+    const manifest = registry.specToManifest({ module_name: 'empty', models: [] });
+    assert.strictEqual(manifest.module, 'empty');
+    assert.deepStrictEqual(manifest.models, {});
+  });
+
+  test('handles models with no fields', () => {
+    const registry = require(registryPath);
+    const manifest = registry.specToManifest({
+      module_name: 'test',
+      models: [{ name: 'test.model', fields: [] }],
+    });
+    assert.ok(manifest.models['test.model']);
+    assert.deepStrictEqual(manifest.models['test.model'].fields, {});
+  });
+
+  test('skips models with no name', () => {
+    const registry = require(registryPath);
+    const manifest = registry.specToManifest({
+      module_name: 'test',
+      models: [{ fields: [{ name: 'x', type: 'Char' }] }],
+    });
+    assert.deepStrictEqual(manifest.models, {});
+  });
+
+  test('skips fields with no name', () => {
+    const registry = require(registryPath);
+    const manifest = registry.specToManifest({
+      module_name: 'test',
+      models: [{ name: 'test.m', fields: [{ type: 'Char' }, { name: 'valid', type: 'Char' }] }],
+    });
+    assert.strictEqual(Object.keys(manifest.models['test.m'].fields).length, 1);
+    assert.ok(manifest.models['test.m'].fields.valid);
+  });
+});
+
+// ─── Update-from-Spec Tests (BELT-04) ───────────────────────────────────────
+
+describe('registry updateFromSpec', () => {
+  let tmpDir;
+
+  beforeEach(() => {
+    tmpDir = createTempProject();
+  });
+
+  afterEach(() => {
+    cleanup(tmpDir);
+  });
+
+  test('creates registry from spec when no registry exists', () => {
+    const registry = require(registryPath);
+    const spec = {
+      module_name: 'test_mod',
+      models: [
+        {
+          name: 'test_mod.model_a',
+          description: 'Model A',
+          fields: [
+            { name: 'name', type: 'Char', string: 'Name' },
+          ],
+        },
+      ],
+    };
+
+    const result = registry.updateFromSpec(tmpDir, spec);
+    assert.strictEqual(result._meta.version, 1);
+    assert.ok(result._meta.modules_contributing.includes('test_mod'));
+    assert.ok(result.models['test_mod.model_a']);
+    assert.strictEqual(result.models['test_mod.model_a'].fields.name.type, 'Char');
+  });
+
+  test('merges into existing registry without overwriting other modules', () => {
+    const registry = require(registryPath);
+    writeRegistry(tmpDir, {
+      _meta: { version: 2, last_updated: '2026-03-05', modules_contributing: ['existing_mod'], odoo_version: '17.0' },
+      models: {
+        'existing_mod.existing': {
+          name: 'existing_mod.existing',
+          module: 'existing_mod',
+          description: 'Existing',
+          fields: { name: { type: 'Char', string: 'Name' } },
+          _inherit: [],
+        },
+      },
+    });
+
+    const spec = {
+      module_name: 'new_mod',
+      models: [
+        {
+          name: 'new_mod.new_model',
+          description: 'New',
+          fields: [{ name: 'title', type: 'Char' }],
+        },
+      ],
+    };
+
+    const result = registry.updateFromSpec(tmpDir, spec);
+    assert.strictEqual(result._meta.version, 3);
+    assert.ok(result._meta.modules_contributing.includes('existing_mod'));
+    assert.ok(result._meta.modules_contributing.includes('new_mod'));
+    assert.ok(result.models['existing_mod.existing'], 'existing model preserved');
+    assert.ok(result.models['new_mod.new_model'], 'new model added');
+  });
+
+  test('overwrites existing models from same module', () => {
+    const registry = require(registryPath);
+    writeRegistry(tmpDir, {
+      _meta: { version: 1, last_updated: null, modules_contributing: ['test_mod'], odoo_version: '17.0' },
+      models: {
+        'test_mod.model_a': {
+          name: 'test_mod.model_a',
+          module: 'test_mod',
+          description: 'Old version',
+          fields: { old_field: { type: 'Char' } },
+          _inherit: [],
+        },
+      },
+    });
+
+    const spec = {
+      module_name: 'test_mod',
+      models: [
+        {
+          name: 'test_mod.model_a',
+          description: 'New version',
+          fields: [{ name: 'new_field', type: 'Integer' }],
+        },
+      ],
+    };
+
+    const result = registry.updateFromSpec(tmpDir, spec);
+    assert.strictEqual(result.models['test_mod.model_a'].description, 'New version');
+    assert.ok(result.models['test_mod.model_a'].fields.new_field);
+    assert.ok(!result.models['test_mod.model_a'].fields.old_field, 'old field should be overwritten');
+  });
+
+  test('does not duplicate module in modules_contributing', () => {
+    const registry = require(registryPath);
+    writeRegistry(tmpDir, {
+      _meta: { version: 1, last_updated: null, modules_contributing: ['test_mod'], odoo_version: '17.0' },
+      models: {},
+    });
+
+    const result = registry.updateFromSpec(tmpDir, {
+      module_name: 'test_mod',
+      models: [{ name: 'test_mod.m', fields: [] }],
+    });
+
+    const count = result._meta.modules_contributing.filter(m => m === 'test_mod').length;
+    assert.strictEqual(count, 1, 'should not duplicate module name');
+  });
+});

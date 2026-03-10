@@ -4,6 +4,14 @@ description: Runs the odoo-gen render-module CLI to generate an Odoo module from
 tools: Read, Bash, Write
 color: blue
 model_tier: balanced
+skills:
+  - odoo-gsd-belt-executor-workflow
+# hooks:
+#   PostToolUse:
+#     - matcher: "Write|Edit"
+#       hooks:
+#         - type: command
+#           command: "echo 'belt-executor: wrote file'"
 input: spec.json path + output directory + odoo-gen project path
 output: .planning/modules/{module}/generation-report.json
 ---
@@ -66,6 +74,8 @@ If exit code is non-zero:
 - Identify error type (validation error, template error, missing dependency)
 
 ## Step 4: Write Generation Report
+
+**ALWAYS use the Write tool to create files** — never use `Bash(cat << 'EOF')` or heredoc commands for file creation.
 
 Write `.planning/modules/${MODULE}/generation-report.json` using the Write tool:
 
