@@ -31,7 +31,7 @@ Start with the overall status (PASS or FAIL), then detail each check:
 - **many2one_targets**: Verifies that every Many2one field references a model that exists either in the current module or in `_available_models`. Violations mean the spec references a model that does not exist anywhere in the project.
 - **duplicate_models**: Checks for model names that appear more than once in the models array. Violations indicate copy-paste errors or naming conflicts.
 - **computed_depends**: Verifies that every computed field with `depends` references fields that actually exist on the model (or related models). Violations mean the computation will fail at runtime.
-- **security_groups**: Checks that every group referenced in `access_rules` and `record_rules` is defined in `security.groups` (or is a standard Odoo group like `base.group_user`). Violations mean access rules reference non-existent groups.
+- **security_groups**: Checks that every key in `security.acl` and `security.defaults` exists in `security.roles`. Violations mean ACL/defaults reference non-existent roles, or roles have no ACL entry.
 
 For each check, present:
 - Status: PASS or FAIL
@@ -42,7 +42,7 @@ For each check, present:
 For each violation, provide domain-aware context. Examples:
 - "Many2one to `uni.enrollment` -- this model should be provided by `uni_student` module in Tier 2. Check that `uni_student` is in the module's `depends` list."
 - "Computed field `total_amount` depends on `fee_line_ids.subtotal` but `fee_line_ids` is a One2many to `uni.fee.line` -- verify that `uni.fee.line` has a `subtotal` field defined."
-- "Access rule references `group_fee_officer` but security.groups only defines `group_fee_user` and `group_fee_manager` -- likely a naming mismatch."
+- "ACL entry references role `supervisor` but security.roles only defines `manager`, `user`, `readonly` -- likely a naming mismatch."
 
 ### 3. Present Spec Summary (if coherence passes)
 
@@ -53,9 +53,9 @@ If the coherence report has `status: "pass"`, present a summary of the spec (NOT
 - **Fields per model**: Table showing each model name and its field count
 - **Business rules count**: Number of business rules
 - **Computation chain count**: Number of computation chains, with chain names listed
-- **Security groups count**: Number of groups defined
-- **Access rules count**: Number of access rules
-- **Record rules count**: Number of record rules
+- **Security roles count**: Number of roles defined in `security.roles`
+- **ACL entries count**: Number of entries in `security.acl` (should match roles count)
+- **Defaults entries count**: Number of entries in `security.defaults`
 - **View hints count**: Number of view hints defined
 - **Report count**: Number of reports
 - **Notification count**: Number of notifications
